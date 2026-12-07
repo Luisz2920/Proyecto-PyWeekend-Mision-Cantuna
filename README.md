@@ -55,6 +55,11 @@ Funciona mejor desde una computadora y con un navegador actualizado.
 | A / Flecha izquierda | Mover hacia la izquierda |
 | D / Flecha derecha | Mover hacia la derecha |
 | Shift | Correr |
+| I | Abrir mochila |
+| E | interactuar con personajes o cosas |
+| F | encender faro de luz (tambien se puede desde la mochila) |
+
+
 
 Iremos agregando más controles a esta tabla a medida que el juego los necesite.
 
