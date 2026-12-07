@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://cs1dwv4jph5de"]
+
+[ext_resource type="Script" uid="uid://cphwe6134lrci" path="res://scripts/personajes/cantuna.gd" id="1_3m6hw"]
+[ext_resource type="Texture2D" uid="uid://d1576ib51d3cn" path="res://assets/cantuna/cantuna_caida.png" id="1_n6e68"]
+[ext_resource type="Texture2D" uid="uid://66ftupamm6va" path="res://assets/cantuna/cantuna_caminar.png" id="2_3m6hw"]
+[ext_resource type="Texture2D" uid="uid://c84eajgqjua2v" path="res://assets/cantuna/cantuna_desesperacion.png" id="3_nc7ob"]
+[ext_resource type="Texture2D" uid="uid://cb26ile7tweyo" path="res://assets/cantuna/cantuna_hablar.png" id="4_3dnl2"]
+[ext_resource type="Texture2D" uid="uid://dufob0abjtynj" path="res://assets/cantuna/cantuna_idle.png" id="5_4eyf2"]
+[ext_resource type="Texture2D" uid="uid://b3vmsu8lrkka3" path="res://assets/cantuna/cantuna_preocupado.png" id="6_5l5gc"]
+[ext_resource type="Texture2D" uid="uid://d2ivwt4xd4q5u" path="res://assets/cantuna/cantuna_sorpresa.png" id="7_0anyu"]
+[ext_resource type="Texture2D" uid="uid://bxp0toj200aq8" path="res://assets/cantuna/cantuna_trabajar.png" id="8_07pj8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wade"]
+atlas = ExtResource("1_n6e68")
+region = Rect2(0, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5hp1"]
+atlas = ExtResource("1_n6e68")
+region = Rect2(384, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_73kww"]
+atlas = ExtResource("1_n6e68")
+region = Rect2(768, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8xr8s"]
+atlas = ExtResource("2_3m6hw")
+region = Rect2(0, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1rwd"]
+atlas = ExtResource("2_3m6hw")
+region = Rect2(384, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tddis"]
+atlas = ExtResource("2_3m6hw")
+region = Rect2(768, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m86lb"]
+atlas = ExtResource("2_3m6hw")
+region = Rect2(1152, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wl14t"]
+atlas = ExtResource("3_nc7ob")
+region = Rect2(0, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p60aj"]
+atlas = ExtResource("4_3dnl2")
+region = Rect2(0, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ilrqc"]
+atlas = ExtResource("5_4eyf2")
+region = Rect2(0, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ssgo"]
+atlas = ExtResource("6_5l5gc")
+region = Rect2(0, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kn0ha"]
+atlas = ExtResource("7_0anyu")
+region = Rect2(0, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_okpdx"]
+atlas = ExtResource("7_0anyu")
+region = Rect2(384, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wwst0"]
+atlas = ExtResource("8_07pj8")
+region = Rect2(0, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pdwjl"]
+atlas = ExtResource("8_07pj8")
+region = Rect2(384, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ps4ih"]
+atlas = ExtResource("8_07pj8")
+region = Rect2(768, 0, 384, 384)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8lolk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6wade")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5hp1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_73kww")
+}],
+"loop": 0,
+"name": &"caida",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8xr8s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1rwd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tddis")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m86lb")
+}],
+"loop": 1,
+"name": &"caminar",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wl14t")
+}],
+"loop": 0,
+"name": &"desesperacion",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p60aj")
+}],
+"loop": 1,
+"name": &"hablar",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ilrqc")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ssgo")
+}],
+"loop": 1,
+"name": &"preocupado",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kn0ha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_okpdx")
+}],
+"loop": 0,
+"name": &"sorpresa",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wwst0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pdwjl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ps4ih")
+}],
+"loop": 1,
+"name": &"trabajar",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n6e68"]
+size = Vector2(31.647057, 30.088234)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3m6hw"]
+radius = 15.0
+
+[node name="Cantuna" type="CharacterBody2D" unique_id=122291714]
+scale = Vector2(1.7, 1.7)
+script = ExtResource("1_3m6hw")
+
+[node name="sombra" type="Polygon2D" parent="." unique_id=752893732]
+position = Vector2(-2.3529413, -11.764707)
+scale = Vector2(0.6000001, 0.8000001)
+color = Color(0, 0, 0, 0.4392157)
+polygon = PackedVector2Array(-11.176469, 37.05882, -2.3529408, 39.999992, 5.882352, 39.999992, 15.88235, 39.999992, 19.999996, 35.882347, 13.529409, 31.7647, 6.4705873, 31.7647, -2.941176, 31.7647)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1065272236]
+texture_filter = 1
+scale = Vector2(0.141, 0.12)
+sprite_frames = SubResource("SpriteFrames_8lolk")
+animation = &"hablar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1504370477]
+position = Vector2(-0.52941245, 17.308825)
+scale = Vector2(1.0000002, 1.0000002)
+shape = SubResource("RectangleShape2D_n6e68")
+
+[node name="AreaDialogo" type="Area2D" parent="." unique_id=1220127480]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDialogo" unique_id=1669506144]
+position = Vector2(0, 15)
+shape = SubResource("CircleShape2D_3m6hw")

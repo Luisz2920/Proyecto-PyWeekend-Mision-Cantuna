@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dnwrnqepiu7tq"]
+
+[ext_resource type="Script" uid="uid://b38h00txgeriq" path="res://scripts/ui/sistema_misiones.gd" id="1_asd0p"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g1jf0"]
+bg_color = Color(0.08235294, 0.09803922, 0.13333334, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.72156864, 0.54901963, 0.27058825, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="SistemaMisiones" type="CanvasLayer" unique_id=1495335589]
+script = ExtResource("1_asd0p")
+
+[node name="PanelMision" type="Panel" parent="." unique_id=1459147133]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -375.0
+offset_top = 31.0
+offset_right = -15.0
+offset_bottom = 156.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g1jf0")
+
+[node name="TituloMision" type="Label" parent="PanelMision" unique_id=1530159352]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 9.0
+offset_right = 305.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.9098039, 0.74509805, 0.4509804, 1)
+theme_override_font_sizes/font_size = 16
+text = "MISIÓN PRINCIPAL"
+
+[node name="NombreMision" type="Label" parent="PanelMision" unique_id=1182336891]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 35.0
+offset_right = 305.0
+offset_bottom = 65.0
+theme_override_font_sizes/font_size = 22
+text = "El pacto de Cantuña"
+
+[node name="ObjetivoMision" type="Label" parent="PanelMision" unique_id=1711992864]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 75.0
+offset_right = 334.0
+offset_bottom = 110.0
+theme_override_colors/font_color = Color(0.9098039, 0.8862745, 0.84313726, 1)
+theme_override_font_sizes/font_size = 18
+text = "Fragmentos del cincel: 0/4"

@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bolbjcppqptew"]
+
+[ext_resource type="Script" uid="uid://bgujb8h3r7v4u" path="res://scripts/ui/sistema_dialogo.gd" id="1_uww54"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0he4q"]
+bg_color = Color(0.08235294, 0.09803922, 0.13725491, 0.9490196)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.70980394, 0.5411765, 0.28235295, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="SistemaDialogo" type="CanvasLayer" unique_id=424311935]
+script = ExtResource("1_uww54")
+
+[node name="PanelDialogo" type="Panel" parent="." unique_id=936990945]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -190.0
+offset_right = -30.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0he4q")
+
+[node name="NombrePersonaje" type="Label" parent="PanelDialogo" unique_id=356354284]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 10.0
+offset_right = 1065.0
+offset_bottom = 45.0
+theme_override_colors/font_color = Color(0.9098039, 0.7529412, 0.47058824, 1)
+theme_override_font_sizes/font_size = 26
+text = "Cantuña"
+vertical_alignment = 1
+
+[node name="TextoDialogo" type="RichTextLabel" parent="PanelDialogo" unique_id=1568448027]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 50.0
+offset_right = 1065.0
+offset_bottom = 130.0
+theme_override_colors/default_color = Color(0.94509804, 0.9098039, 0.84705883, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "¡Forastero! No deberías estar aquí a estas horas. Necesito tu ayuda antes de que amanezca."
+scroll_active = false
+
+[node name="IndicadorContinuar" type="Label" parent="PanelDialogo" unique_id=217213092]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 130.0
+offset_right = 1065.0
+offset_bottom = 155.0
+theme_override_colors/font_color = Color(0.9098039, 0.7529412, 0.47058824, 1)
+theme_override_font_sizes/font_size = 16
+text = "[E] Continuar ▼"
+horizontal_alignment = 2
+vertical_alignment = 1

@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://dnfq2lq5ei0oi"]
+
+[ext_resource type="Script" uid="uid://b3kxs3tl51reg" path="res://scripts/personajes/diablillo.gd" id="1_m0qmb"]
+[ext_resource type="Texture2D" uid="uid://bghijkc2o00k0" path="res://assets/diablillos/diablillos_corregidos.png" id="2_eiwgk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ferd6"]
+atlas = ExtResource("2_eiwgk")
+region = Rect2(1152, 640, 384, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7itj7"]
+atlas = ExtResource("2_eiwgk")
+region = Rect2(1536, 640, 384, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tllvh"]
+atlas = ExtResource("2_eiwgk")
+region = Rect2(1536, 0, 384, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fum2o"]
+atlas = ExtResource("2_eiwgk")
+region = Rect2(0, 320, 384, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hkhhu"]
+atlas = ExtResource("2_eiwgk")
+region = Rect2(384, 320, 384, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tpcht"]
+atlas = ExtResource("2_eiwgk")
+region = Rect2(1536, 320, 384, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0orxa"]
+atlas = ExtResource("2_eiwgk")
+region = Rect2(768, 640, 384, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dss30"]
+atlas = ExtResource("2_eiwgk")
+region = Rect2(0, 640, 384, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bp3g8"]
+atlas = ExtResource("2_eiwgk")
+region = Rect2(384, 640, 384, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfdi6"]
+atlas = ExtResource("2_eiwgk")
+region = Rect2(0, 0, 384, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukurs"]
+atlas = ExtResource("2_eiwgk")
+region = Rect2(0, 0, 384, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qqt1"]
+atlas = ExtResource("2_eiwgk")
+region = Rect2(384, 0, 384, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kconf"]
+atlas = ExtResource("2_eiwgk")
+region = Rect2(768, 320, 384, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ens12"]
+atlas = ExtResource("2_eiwgk")
+region = Rect2(1152, 320, 384, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4db2"]
+atlas = ExtResource("2_eiwgk")
+region = Rect2(768, 0, 384, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k28v5"]
+atlas = ExtResource("2_eiwgk")
+region = Rect2(1152, 0, 384, 320)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8swsy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ferd6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7itj7")
+}],
+"loop": 1,
+"name": &"build",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tllvh")
+}],
+"loop": 1,
+"name": &"carry",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fum2o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hkhhu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tpcht")
+}],
+"loop": 1,
+"name": &"celebrate",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0orxa")
+}],
+"loop": 1,
+"name": &"chisel",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dss30")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bp3g8")
+}],
+"loop": 1,
+"name": &"hammer",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfdi6")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ukurs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7qqt1")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kconf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ens12")
+}],
+"loop": 1,
+"name": &"walk_back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d4db2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k28v5")
+}],
+"loop": 1,
+"name": &"walk_tool",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kebcm"]
+size = Vector2(28, 45.25)
+
+[node name="diablillo" type="CharacterBody2D" unique_id=1647834985]
+collision_layer = 4
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("1_m0qmb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=375458941]
+texture_filter = 1
+position = Vector2(0, -20)
+scale = Vector2(0.15, 0.15)
+sprite_frames = SubResource("SpriteFrames_8swsy")
+animation = &"walk_tool"
+frame_progress = 0.037011918
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1478390005]
+position = Vector2(-1, 9.375)
+shape = SubResource("RectangleShape2D_kebcm")

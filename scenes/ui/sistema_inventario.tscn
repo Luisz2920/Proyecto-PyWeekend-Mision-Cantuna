@@ -1,0 +1,278 @@
+[gd_scene format=3 uid="uid://b4sigsxxqy4mo"]
+
+[ext_resource type="Script" uid="uid://cawktiywcasgk" path="res://scripts/ui/sistema_inventario.gd" id="1_rt7k8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g1jf0"]
+bg_color = Color(0.078431375, 0.105882354, 0.17254902, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7647059, 0.6392157, 0.3882353, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xwtxl"]
+bg_color = Color(0.1882353, 0.16862746, 0.14117648, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7647059, 0.6392157, 0.3882353, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xbala"]
+bg_color = Color(0.47058824, 0.39215687, 0.2509804, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rmc0i"]
+bg_color = Color(0.31764707, 0.26666668, 0.18039216, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t1qsk"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.047058824, 0.06666667, 0.10980392, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.47058824, 0.39215687, 0.2509804, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jvxyk"]
+bg_color = Color(0.1882353, 0.16862746, 0.14117648, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7647059, 0.6392157, 0.3882353, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1h77v"]
+bg_color = Color(0.47058824, 0.39215687, 0.2509804, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qvx41"]
+bg_color = Color(0.31764707, 0.26666668, 0.18039216, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rt7k8"]
+bg_color = Color(0.1882353, 0.16862746, 0.14117648, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7647059, 0.6392157, 0.3882353, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_20dpf"]
+bg_color = Color(0.47058824, 0.39215687, 0.2509804, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dy3dh"]
+bg_color = Color(0.31764707, 0.26666668, 0.18039216, 1)
+border_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+
+[node name="SistemaInventario" type="CanvasLayer" unique_id=113146054]
+layer = 10
+script = ExtResource("1_rt7k8")
+
+[node name="FondoOscuro" type="ColorRect" parent="." unique_id=411568964]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="PanelInventario" type="Panel" parent="." unique_id=1261389664]
+offset_left = 126.0
+offset_top = 34.0
+offset_right = 1026.0
+offset_bottom = 614.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g1jf0")
+
+[node name="TituloInventario" type="Label" parent="PanelInventario" unique_id=1946447301]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 12.0
+offset_right = 784.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+theme_override_font_sizes/font_size = 28
+text = "MOCHILA DEL ESTUDIANTE"
+vertical_alignment = 1
+
+[node name="BotonCerrar" type="Button" parent="PanelInventario" unique_id=1184376045]
+layout_mode = 0
+offset_left = 830.0
+offset_top = 12.0
+offset_right = 876.0
+offset_bottom = 48.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_xwtxl")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xbala")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rmc0i")
+text = "X"
+
+[node name="TituloMision" type="Label" parent="PanelInventario" unique_id=1242038495]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 65.0
+offset_right = 876.0
+offset_bottom = 91.0
+theme_override_colors/font_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+theme_override_font_sizes/font_size = 18
+text = "FRAGMENTOS DEL CINCEL · 0/4"
+
+[node name="ObjetosMision" type="GridContainer" parent="PanelInventario" unique_id=267883486]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 98.0
+offset_right = 876.0
+offset_bottom = 168.0
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 4
+
+[node name="TituloAcertijos" type="Label" parent="PanelInventario" unique_id=353586361]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 182.0
+offset_right = 876.0
+offset_bottom = 208.0
+theme_override_colors/font_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+theme_override_font_sizes/font_size = 18
+text = "OBJETOS DE ACERTIJOS"
+
+[node name="ObjetosAcertijos" type="GridContainer" parent="PanelInventario" unique_id=1656108745]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 220.0
+offset_right = 871.0
+offset_bottom = 290.0
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 6
+
+[node name="TituloInventos" type="Label" parent="PanelInventario" unique_id=1488200862]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 298.0
+offset_right = 876.0
+offset_bottom = 324.0
+theme_override_colors/font_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+theme_override_font_sizes/font_size = 18
+text = "INVENTOS DEL ROBOT"
+
+[node name="ObjetosInventos" type="GridContainer" parent="PanelInventario" unique_id=354169886]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 330.0
+offset_right = 876.0
+offset_bottom = 400.0
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 5
+
+[node name="DescripcionObjeto" type="RichTextLabel" parent="PanelInventario" unique_id=699164110]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 420.0
+offset_right = 876.0
+offset_bottom = 500.0
+theme_override_colors/default_color = Color(0.8352941, 0.8509804, 0.8862745, 1)
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_t1qsk")
+bbcode_enabled = true
+text = "Selecciona un objeto del inventario."
+scroll_active = false
+
+[node name="BotonUsar" type="Button" parent="PanelInventario" unique_id=1407453186]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 520.0
+offset_right = 440.0
+offset_bottom = 551.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_jvxyk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1h77v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qvx41")
+text = "USAR"
+
+[node name="BotonCombinar" type="Button" parent="PanelInventario" unique_id=1510238518]
+layout_mode = 0
+offset_left = 460.0
+offset_top = 520.0
+offset_right = 876.0
+offset_bottom = 560.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_rt7k8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_20dpf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dy3dh")
+text = "COMBINAR"

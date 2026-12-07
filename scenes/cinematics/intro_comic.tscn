@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://dbmuywoibcefh"]
+
+[ext_resource type="Script" uid="uid://bihyj74e8qdex" path="res://scripts/cinematics/intro_comic.gd" id="1_ysccs"]
+
+[node name="IntroComic" type="Control" unique_id=648236928]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ysccs")
+
+[node name="FondoNegro" type="ColorRect" parent="." unique_id=1916289099]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.019774
+color = Color(0, 0, 0, 1)
+
+[node name="ImagenVineta" type="TextureRect" parent="." unique_id=2131226057]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PanelDialogo" type="PanelContainer" parent="." unique_id=1623608999]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelDialogo" unique_id=765137880]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelDialogo/MarginContainer" unique_id=325597639]
+layout_mode = 2
+
+[node name="EtiquetaPersonaje" type="Label" parent="PanelDialogo/MarginContainer/VBoxContainer" unique_id=1694567814]
+layout_mode = 2
+
+[node name="TextoDialogo" type="RichTextLabel" parent="PanelDialogo/MarginContainer/VBoxContainer" unique_id=754473110]
+layout_mode = 2
+bbcode_enabled = true
+
+[node name="EtiquetaAviso" type="Label" parent="." unique_id=2040151666]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[Espacio / Clic]"
+
+[node name="DestelloPortal" type="ColorRect" parent="." unique_id=177774206]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

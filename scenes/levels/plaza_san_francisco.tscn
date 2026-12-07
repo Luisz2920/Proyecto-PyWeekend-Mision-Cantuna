@@ -1,0 +1,239 @@
+[gd_scene format=3 uid="uid://no84s6tjo6nw"]
+
+[ext_resource type="Texture2D" uid="uid://crtk1f7n6x3h8" path="res://assets/tilesets/suelo_plaza.png" id="1_u45y8"]
+[ext_resource type="PackedScene" uid="uid://bo5rna16g5ovr" path="res://scenes/personajes/jugador.tscn" id="2_u6wj8"]
+[ext_resource type="PackedScene" uid="uid://c5ih3e2j66r7f" path="res://scenes/personajes/robot_farol.tscn" id="3_r64kd"]
+[ext_resource type="PackedScene" uid="uid://cs1dwv4jph5de" path="res://scenes/personajes/cantuna.tscn" id="4_pkeet"]
+[ext_resource type="PackedScene" uid="uid://bolbjcppqptew" path="res://scenes/ui/sistema_dialogo.tscn" id="5_m0dno"]
+[ext_resource type="PackedScene" uid="uid://dnwrnqepiu7tq" path="res://scenes/ui/sistema_misiones.tscn" id="6_u45y8"]
+[ext_resource type="Texture2D" uid="uid://cq7id8unuu6s0" path="res://assets/tilesets/Iglesia de San Francisco en construcción.png" id="7_443es"]
+[ext_resource type="PackedScene" uid="uid://dnfq2lq5ei0oi" path="res://scenes/personajes/diablillo.tscn" id="8_qq4hc"]
+[ext_resource type="Script" uid="uid://b016plwl1154d" path="res://scripts/global/acceso_callejon_01.gd" id="9_iyiqk"]
+[ext_resource type="PackedScene" uid="uid://b4sigsxxqy4mo" path="res://scenes/ui/sistema_inventario.tscn" id="10_l6h24"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g1jf0"]
+size = Vector2(1174.1875, 116)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jvxyk"]
+size = Vector2(1158.75, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xwtxl"]
+size = Vector2(55, 1257)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qvx41"]
+size = Vector2(35.75, 1275)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g1jf0"]
+polygon = PackedVector2Array(-584, -324, -584, -288, 571, -287, 569, -323)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_jvxyk"]
+polygon = PackedVector2Array(-576, 288, -577, 317, 571, 317, 570, 289)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_xwtxl"]
+polygon = PackedVector2Array(-583, 315, -531, 315, -531, -322, -582, -322)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_qvx41"]
+polygon = PackedVector2Array(574, 318, 522, 317, 525, -324, 570, -324)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8jb7b"]
+size = Vector2(707.5, 537.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1h77v"]
+size = Vector2(50, 100)
+
+[node name="PlazaSanFrancisco" type="Node2D" unique_id=239812798]
+y_sort_enabled = true
+
+[node name="suelo" type="Sprite2D" parent="." unique_id=1654818781]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, -264)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_u45y8")
+region_enabled = true
+region_rect = Rect2(-200, -2000, 4400, 4800)
+
+[node name="Jugador" parent="." unique_id=2142358104 instance=ExtResource("2_u6wj8")]
+position = Vector2(28.999998, 239)
+
+[node name="paredes" type="StaticBody2D" parent="." unique_id=1847036782]
+position = Vector2(2, -65)
+
+[node name="ParedSuperior" type="CollisionShape2D" parent="paredes" unique_id=317224039]
+position = Vector2(-1, -796)
+shape = SubResource("RectangleShape2D_g1jf0")
+
+[node name="ParedInferior" type="CollisionShape2D" parent="paredes" unique_id=1797905528]
+position = Vector2(-4, 431)
+shape = SubResource("RectangleShape2D_jvxyk")
+
+[node name="ParedIzquierda" type="CollisionShape2D" parent="paredes" unique_id=1975933149]
+position = Vector2(-557.5, -195.5)
+shape = SubResource("RectangleShape2D_xwtxl")
+
+[node name="ParedDerecha" type="CollisionShape2D" parent="paredes" unique_id=38223291]
+position = Vector2(542.125, -200.5)
+shape = SubResource("RectangleShape2D_qvx41")
+
+[node name="SombraSuperior" type="LightOccluder2D" parent="paredes" unique_id=306825266]
+occluder = SubResource("OccluderPolygon2D_g1jf0")
+
+[node name="SombraInferior" type="LightOccluder2D" parent="paredes" unique_id=1379138114]
+position = Vector2(1, -6)
+occluder = SubResource("OccluderPolygon2D_jvxyk")
+
+[node name="SombraIzquierda" type="LightOccluder2D" parent="paredes" unique_id=1294618365]
+occluder = SubResource("OccluderPolygon2D_xwtxl")
+
+[node name="SombraDerecha" type="LightOccluder2D" parent="paredes" unique_id=1948089170]
+occluder = SubResource("OccluderPolygon2D_qvx41")
+
+[node name="RobotFarol" parent="." unique_id=1396676928 node_paths=PackedStringArray("jugador") instance=ExtResource("3_r64kd")]
+z_index = 5
+position = Vector2(84, 181)
+jugador = NodePath("../Jugador")
+
+[node name="AmbienteNocturno" type="CanvasModulate" parent="." unique_id=1560302514]
+color = Color(0.3137255, 0.34509805, 0.45882353, 1)
+
+[node name="Cantuna" parent="." unique_id=122291714 instance=ExtResource("4_pkeet")]
+position = Vector2(-186, -4.0000076)
+motion_mode = 1
+
+[node name="SistemaDialogo" parent="." unique_id=424311935 instance=ExtResource("5_m0dno")]
+
+[node name="SistemaMisiones" parent="." unique_id=1495335589 instance=ExtResource("6_u45y8")]
+
+[node name="Iglesia" type="Node2D" parent="." unique_id=1025855027]
+light_mask = 0
+position = Vector2(17, -148)
+
+[node name="Fachada" type="Sprite2D" parent="Iglesia" unique_id=38055415]
+texture_filter = 1
+position = Vector2(-25, -353)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_443es")
+
+[node name="Escalinatas" type="Sprite2D" parent="Iglesia" unique_id=979647072]
+
+[node name="Andamios" type="Node2D" parent="Iglesia" unique_id=457215686]
+
+[node name="ColisionIglesia" type="StaticBody2D" parent="Iglesia" unique_id=1251949821]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Iglesia/ColisionIglesia" unique_id=1910870025]
+position = Vector2(-25.25, -321.75)
+shape = SubResource("RectangleShape2D_8jb7b")
+
+[node name="diablillos" type="Node2D" parent="." unique_id=1242143998]
+y_sort_enabled = true
+
+[node name="Constructor01" parent="diablillos" unique_id=1647834985 instance=ExtResource("8_qq4hc")]
+z_index = 1
+position = Vector2(280, -338)
+collision_layer = 0
+
+[node name="Constructor04" parent="diablillos" unique_id=769697314 instance=ExtResource("8_qq4hc")]
+z_index = 1
+position = Vector2(289, -487)
+collision_layer = 0
+
+[node name="Constructor05" parent="diablillos" unique_id=1205832874 instance=ExtResource("8_qq4hc")]
+z_index = 1
+position = Vector2(-128, -457)
+collision_layer = 0
+
+[node name="Constructor06" parent="diablillos" unique_id=43228141 instance=ExtResource("8_qq4hc")]
+z_index = 1
+position = Vector2(-257, -408)
+collision_layer = 0
+
+[node name="Constructor02" parent="diablillos" unique_id=1384074850 instance=ExtResource("8_qq4hc")]
+z_index = 1
+position = Vector2(-265, -352)
+collision_layer = 0
+
+[node name="Constructor03" parent="diablillos" unique_id=384230236 instance=ExtResource("8_qq4hc")]
+z_index = 1
+position = Vector2(-38, -596)
+collision_layer = 0
+
+[node name="Escultor01" parent="diablillos" unique_id=894639649 instance=ExtResource("8_qq4hc")]
+z_index = 1
+position = Vector2(-12, -457)
+collision_layer = 0
+tipo = 2
+
+[node name="Escultor02" parent="diablillos" unique_id=1832884671 instance=ExtResource("8_qq4hc")]
+z_index = 1
+position = Vector2(185, -462)
+collision_layer = 0
+tipo = 2
+
+[node name="Albanil01" parent="diablillos" unique_id=1218057192 instance=ExtResource("8_qq4hc")]
+z_index = 1
+position = Vector2(-308, -457)
+collision_layer = 0
+tipo = 4
+
+[node name="Albanil02" parent="diablillos" unique_id=1118994656 instance=ExtResource("8_qq4hc")]
+z_index = 1
+position = Vector2(168, -568)
+collision_layer = 0
+tipo = 4
+
+[node name="Transportista01" parent="diablillos" unique_id=984632465 instance=ExtResource("8_qq4hc")]
+z_index = 1
+position = Vector2(-208, -250)
+tipo = 1
+
+[node name="Transportista02" parent="diablillos" unique_id=1400241261 instance=ExtResource("8_qq4hc")]
+z_index = 1
+position = Vector2(132, -253)
+tipo = 1
+
+[node name="Inquieto01" parent="diablillos" unique_id=1749965246 instance=ExtResource("8_qq4hc")]
+z_index = 1
+position = Vector2(-15, -297)
+tipo = 3
+
+[node name="AccesosCallejones" type="Node2D" parent="." unique_id=1129697435]
+
+[node name="AccesoCallejon01" type="Area2D" parent="AccesosCallejones" unique_id=1296083831]
+position = Vector2(-480, -263)
+collision_layer = 0
+input_pickable = false
+monitorable = false
+script = ExtResource("9_iyiqk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AccesosCallejones/AccesoCallejon01" unique_id=1315255526]
+shape = SubResource("RectangleShape2D_1h77v")
+
+[node name="AccesoCallejon02" type="Area2D" parent="AccesosCallejones" unique_id=2144454144]
+position = Vector2(480, -263)
+collision_layer = 0
+input_pickable = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AccesosCallejones/AccesoCallejon02" unique_id=11642601]
+shape = SubResource("RectangleShape2D_1h77v")
+
+[node name="AccesoCallejon03" type="Area2D" parent="AccesosCallejones" unique_id=879208995]
+position = Vector2(-480, 150)
+collision_layer = 0
+input_pickable = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AccesosCallejones/AccesoCallejon03" unique_id=848790288]
+shape = SubResource("RectangleShape2D_1h77v")
+
+[node name="AccesoCallejon04" type="Area2D" parent="AccesosCallejones" unique_id=2016419987]
+position = Vector2(480, 150)
+collision_layer = 0
+input_pickable = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AccesosCallejones/AccesoCallejon04" unique_id=1028191664]
+shape = SubResource("RectangleShape2D_1h77v")
+
+[node name="SistemaInventario" parent="." unique_id=113146054 instance=ExtResource("10_l6h24")]

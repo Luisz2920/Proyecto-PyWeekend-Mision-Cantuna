@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dubndldrmqm0h"]
+
+[ext_resource type="Texture2D" uid="uid://cbccqbiw1u2bw" path="res://assets/objetos/cincel/fragmento_1.png" id="1_5svom"]
+[ext_resource type="Script" uid="uid://c8ujgvalatcsy" path="res://scripts/objetos/fragmento_cincel.gd" id="1_uox8i"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lhgj7"]
+radius = 45.0
+
+[sub_resource type="Gradient" id="Gradient_drknf"]
+offsets = PackedFloat32Array(0, 0.99722224)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gwjgk"]
+gradient = SubResource("Gradient_drknf")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="FragmentoCincel" type="Area2D" unique_id=859318790]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_uox8i")
+textura_fragmento = ExtResource("1_5svom")
+
+[node name="Fragmento1" type="Sprite2D" parent="." unique_id=30118216]
+z_index = 1
+texture_filter = 1
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("1_5svom")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1509033895]
+shape = SubResource("CircleShape2D_lhgj7")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=683509230]
+color = Color(0.34509805, 0.90588236, 0.93333334, 1)
+energy = 0.8
+texture = SubResource("GradientTexture2D_gwjgk")
+texture_scale = 0.5
