@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://no84s6tjo6nw"]
 
-[ext_resource type="Texture2D" uid="uid://crtk1f7n6x3h8" path="res://assets/tilesets/suelo_plaza.png" id="1_u45y8"]
+[ext_resource type="Texture2D" uid="uid://d3a5t10tklk08" path="res://assets/tilesets/Patio de piedra iluminado por faroles.png" id="1_gv3y3"]
 [ext_resource type="PackedScene" uid="uid://bo5rna16g5ovr" path="res://scenes/personajes/jugador.tscn" id="2_u6wj8"]
 [ext_resource type="PackedScene" uid="uid://c5ih3e2j66r7f" path="res://scenes/personajes/robot_farol.tscn" id="3_r64kd"]
 [ext_resource type="PackedScene" uid="uid://cs1dwv4jph5de" path="res://scenes/personajes/cantuna.tscn" id="4_pkeet"]
@@ -9,25 +9,26 @@
 [ext_resource type="Texture2D" uid="uid://cq7id8unuu6s0" path="res://assets/tilesets/Iglesia de San Francisco en construcción.png" id="7_443es"]
 [ext_resource type="PackedScene" uid="uid://dnfq2lq5ei0oi" path="res://scenes/personajes/diablillo.tscn" id="8_qq4hc"]
 [ext_resource type="Script" uid="uid://b016plwl1154d" path="res://scripts/global/acceso_callejon_01.gd" id="9_iyiqk"]
+[ext_resource type="Script" uid="uid://chq4gudns304t" path="res://scripts/global/acceso_callejon_02.gd" id="10_kdopb"]
 [ext_resource type="PackedScene" uid="uid://b4sigsxxqy4mo" path="res://scenes/ui/sistema_inventario.tscn" id="10_l6h24"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g1jf0"]
-size = Vector2(1174.1875, 116)
+size = Vector2(1238.0938, 148)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jvxyk"]
-size = Vector2(1158.75, 35)
+size = Vector2(1158.75, 90.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xwtxl"]
 size = Vector2(55, 1257)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qvx41"]
-size = Vector2(35.75, 1275)
+size = Vector2(59.75, 1275)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g1jf0"]
 polygon = PackedVector2Array(-584, -324, -584, -288, 571, -287, 569, -323)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_jvxyk"]
-polygon = PackedVector2Array(-576, 288, -577, 317, 571, 317, 570, 289)
+polygon = PackedVector2Array(-576, 288, -577, 317, 78.87363, 316.99997, 571, 317, 570, 289, 131, 288)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_xwtxl"]
 polygon = PackedVector2Array(-583, 315, -531, 315, -531, -322, -582, -322)
@@ -36,7 +37,7 @@ polygon = PackedVector2Array(-583, 315, -531, 315, -531, -322, -582, -322)
 polygon = PackedVector2Array(574, 318, 522, 317, 525, -324, 570, -324)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8jb7b"]
-size = Vector2(707.5, 537.5)
+size = Vector2(707.5, 563.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1h77v"]
 size = Vector2(50, 100)
@@ -45,53 +46,73 @@ size = Vector2(50, 100)
 y_sort_enabled = true
 
 [node name="suelo" type="Sprite2D" parent="." unique_id=1654818781]
+visible = false
 z_index = -1
 texture_filter = 1
 texture_repeat = 2
-position = Vector2(0, -264)
+position = Vector2(-2, -446)
 scale = Vector2(0.3, 0.3)
-texture = ExtResource("1_u45y8")
+texture = ExtResource("1_gv3y3")
 region_enabled = true
 region_rect = Rect2(-200, -2000, 4400, 4800)
 
+[node name="PatioDePiedraIluminadoPorFaroles" type="Sprite2D" parent="." unique_id=1396359662]
+z_index = -1
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(0, -318)
+scale = Vector2(0.859, 1.406)
+texture = ExtResource("1_gv3y3")
+
 [node name="Jugador" parent="." unique_id=2142358104 instance=ExtResource("2_u6wj8")]
-position = Vector2(28.999998, 239)
+position = Vector2(13.999996, 157.99997)
 
 [node name="paredes" type="StaticBody2D" parent="." unique_id=1847036782]
 position = Vector2(2, -65)
 
 [node name="ParedSuperior" type="CollisionShape2D" parent="paredes" unique_id=317224039]
-position = Vector2(-1, -796)
+position = Vector2(-0.046875, -834)
 shape = SubResource("RectangleShape2D_g1jf0")
 
 [node name="ParedInferior" type="CollisionShape2D" parent="paredes" unique_id=1797905528]
-position = Vector2(-4, 431)
+position = Vector2(-4, 403.25)
 shape = SubResource("RectangleShape2D_jvxyk")
 
 [node name="ParedIzquierda" type="CollisionShape2D" parent="paredes" unique_id=1975933149]
-position = Vector2(-557.5, -195.5)
+position = Vector2(-613, -215)
 shape = SubResource("RectangleShape2D_xwtxl")
 
 [node name="ParedDerecha" type="CollisionShape2D" parent="paredes" unique_id=38223291]
-position = Vector2(542.125, -200.5)
+position = Vector2(603, -209)
 shape = SubResource("RectangleShape2D_qvx41")
 
 [node name="SombraSuperior" type="LightOccluder2D" parent="paredes" unique_id=306825266]
+visible = false
 occluder = SubResource("OccluderPolygon2D_g1jf0")
 
 [node name="SombraInferior" type="LightOccluder2D" parent="paredes" unique_id=1379138114]
+visible = false
 position = Vector2(1, -6)
 occluder = SubResource("OccluderPolygon2D_jvxyk")
 
 [node name="SombraIzquierda" type="LightOccluder2D" parent="paredes" unique_id=1294618365]
+visible = false
 occluder = SubResource("OccluderPolygon2D_xwtxl")
 
 [node name="SombraDerecha" type="LightOccluder2D" parent="paredes" unique_id=1948089170]
+visible = false
 occluder = SubResource("OccluderPolygon2D_qvx41")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="paredes" unique_id=566717180]
+build_mode = 1
+polygon = PackedVector2Array(-559, 352, -560, 330, -555, 316, -532, 322, -533, 284, -524, 257, -518, 257, -516, 275, -513, 241, -508, 216, -463, 216, -467, 240, -463, 276, -455, 258, -461, 221, -464, 280, -451, 256, -443, 259, -440, 316, -444, 335, -467, 336, -468, 355, -419, 268, -394, 355, -395, 297, -384, 270, -344, 274, -343, 341, -353, 357, -324, 358, -322, 331, -299, 316, -282, 323, -271, 328, -274, 354, -244, 358, -246, 349, -241, 341, -241, 335, -237, 329, -230, 324, -223, 328, -220, 331, -214, 325, -209, 320, -200, 316, -189, 321, -185, 327, -180, 333, -175, 323, -169, 324, -164, 333, -160, 339, -154, 347, -154, 354, -139, 357, -133, 340, -99, 339, -91, 353, 97, 354, 95, 340, 130, 340, 133, 363, 154, 358, 157, 351, 154, 345, 157, 337, 166, 328, 177, 334, 186, 326, 194, 320, 200, 315, 206, 319, 209, 324, 219, 332, 224, 329, 228, 326, 233, 338, 239, 351, 235, 341, 245, 356, 270, 354, 272, 327, 296, 315, 309, 328, 318, 330, 317, 351, 354, 352, 350, 345, 352, 283, 358, 274, 366, 270, 373, 269, 382, 274, 387, 283, 390, 297, 390, 320, 392, 339, 404, 342, 432, 344, 440, 325, 436, 260, 415, 251, 403, 256, 398, 277, 396, 286, 397, 300, 428, 255, 432, 223, 470, 217, 432, 220, 471, 225, 482, 247, 480, 285, 490, 291, 492, 304, 496, 322, 502, 345, 502, 351, 521, 356, 509, 349, 531, 191, 542, 195, 522, 356, 527, 310, 541, 342, 555, 340, 539, 228, 546, 358, 602, 360, 573, -6, 562, -10, 556, -4, 553, 6, 547, 7, 546, 20, 556, 24, 564, 24, 581, 15, 603, 17, 631, 36, 644, 46, 559, 32, 558, 209, 567, 231, 611, -297, 604, -546, 554, -535, 522, -540, 525, -573, 502, -584, 478, -615, 449, -616, 427, -594, 412, -613, 422, -642, 394, -644, 365, -663, 349, -670, 275, -801, -344, -803, -365, -632, -417, -639, -434, -589, -464, -579, -496, -596, -478, -546, -503, -540, -522, -518, -544, -523, -567, -536, -567, -536, -600, -535, -603, 361)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="paredes" unique_id=242295474]
+polygon = PackedVector2Array(-522, -253, -506, -248, -505, -236, -510, -231, -502, -183, -502, -183, -502, -180, -509, -180, -511, -197, -529, -178, -526, -153, -530, -149, -535, -149, -537, -165, -551, -168, -555, -155, -562, -157, -555, -195, -554, -209, -558, -210, -557, -220, -538, -239, -538, -248, -534, -251, -528, -247)
 
 [node name="RobotFarol" parent="." unique_id=1396676928 node_paths=PackedStringArray("jugador") instance=ExtResource("3_r64kd")]
 z_index = 5
-position = Vector2(84, 181)
+position = Vector2(161, 85)
 jugador = NodePath("../Jugador")
 
 [node name="AmbienteNocturno" type="CanvasModulate" parent="." unique_id=1560302514]
@@ -111,7 +132,7 @@ position = Vector2(17, -148)
 
 [node name="Fachada" type="Sprite2D" parent="Iglesia" unique_id=38055415]
 texture_filter = 1
-position = Vector2(-25, -353)
+position = Vector2(-23, -502)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("7_443es")
 
@@ -122,7 +143,7 @@ texture = ExtResource("7_443es")
 [node name="ColisionIglesia" type="StaticBody2D" parent="Iglesia" unique_id=1251949821]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Iglesia/ColisionIglesia" unique_id=1910870025]
-position = Vector2(-25.25, -321.75)
+position = Vector2(-27.25, -490.75)
 shape = SubResource("RectangleShape2D_8jb7b")
 
 [node name="diablillos" type="Node2D" parent="." unique_id=1242143998]
@@ -130,96 +151,101 @@ y_sort_enabled = true
 
 [node name="Constructor01" parent="diablillos" unique_id=1647834985 instance=ExtResource("8_qq4hc")]
 z_index = 1
-position = Vector2(280, -338)
+position = Vector2(278, -520)
 collision_layer = 0
 
 [node name="Constructor04" parent="diablillos" unique_id=769697314 instance=ExtResource("8_qq4hc")]
 z_index = 1
-position = Vector2(289, -487)
+position = Vector2(287, -669)
 collision_layer = 0
 
 [node name="Constructor05" parent="diablillos" unique_id=1205832874 instance=ExtResource("8_qq4hc")]
 z_index = 1
-position = Vector2(-128, -457)
+position = Vector2(-130, -639)
 collision_layer = 0
 
 [node name="Constructor06" parent="diablillos" unique_id=43228141 instance=ExtResource("8_qq4hc")]
 z_index = 1
-position = Vector2(-257, -408)
+position = Vector2(-259, -590)
 collision_layer = 0
 
 [node name="Constructor02" parent="diablillos" unique_id=1384074850 instance=ExtResource("8_qq4hc")]
 z_index = 1
-position = Vector2(-265, -352)
+position = Vector2(-267, -534)
 collision_layer = 0
 
 [node name="Constructor03" parent="diablillos" unique_id=384230236 instance=ExtResource("8_qq4hc")]
 z_index = 1
-position = Vector2(-38, -596)
+position = Vector2(-40, -778)
 collision_layer = 0
 
 [node name="Escultor01" parent="diablillos" unique_id=894639649 instance=ExtResource("8_qq4hc")]
 z_index = 1
-position = Vector2(-12, -457)
+position = Vector2(-14, -639)
 collision_layer = 0
 tipo = 2
 
 [node name="Escultor02" parent="diablillos" unique_id=1832884671 instance=ExtResource("8_qq4hc")]
 z_index = 1
-position = Vector2(185, -462)
+position = Vector2(183, -644)
 collision_layer = 0
 tipo = 2
 
 [node name="Albanil01" parent="diablillos" unique_id=1218057192 instance=ExtResource("8_qq4hc")]
 z_index = 1
-position = Vector2(-308, -457)
+position = Vector2(-310, -639)
 collision_layer = 0
 tipo = 4
 
 [node name="Albanil02" parent="diablillos" unique_id=1118994656 instance=ExtResource("8_qq4hc")]
 z_index = 1
-position = Vector2(168, -568)
+position = Vector2(166, -750)
 collision_layer = 0
 tipo = 4
 
 [node name="Transportista01" parent="diablillos" unique_id=984632465 instance=ExtResource("8_qq4hc")]
 z_index = 1
-position = Vector2(-208, -250)
+position = Vector2(-210, -432)
 tipo = 1
 
 [node name="Transportista02" parent="diablillos" unique_id=1400241261 instance=ExtResource("8_qq4hc")]
 z_index = 1
-position = Vector2(132, -253)
+position = Vector2(130, -435)
 tipo = 1
 
 [node name="Inquieto01" parent="diablillos" unique_id=1749965246 instance=ExtResource("8_qq4hc")]
 z_index = 1
-position = Vector2(-15, -297)
+position = Vector2(-17, -479)
 tipo = 3
 
 [node name="AccesosCallejones" type="Node2D" parent="." unique_id=1129697435]
 
 [node name="AccesoCallejon01" type="Area2D" parent="AccesosCallejones" unique_id=1296083831]
-position = Vector2(-480, -263)
+position = Vector2(-542, -386)
 collision_layer = 0
 input_pickable = false
 monitorable = false
 script = ExtResource("9_iyiqk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AccesosCallejones/AccesoCallejon01" unique_id=1315255526]
+position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_1h77v")
 
 [node name="AccesoCallejon02" type="Area2D" parent="AccesosCallejones" unique_id=2144454144]
-position = Vector2(480, -263)
+position = Vector2(535, -365)
 collision_layer = 0
 input_pickable = false
 monitorable = false
+script = ExtResource("10_kdopb")
+numero_callejon = 2
+desplazamiento_regreso = Vector2(-80, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AccesosCallejones/AccesoCallejon02" unique_id=11642601]
+position = Vector2(-3, -2)
 shape = SubResource("RectangleShape2D_1h77v")
 
 [node name="AccesoCallejon03" type="Area2D" parent="AccesosCallejones" unique_id=879208995]
-position = Vector2(-480, 150)
+position = Vector2(-535, 129)
 collision_layer = 0
 input_pickable = false
 monitorable = false
@@ -228,7 +254,7 @@ monitorable = false
 shape = SubResource("RectangleShape2D_1h77v")
 
 [node name="AccesoCallejon04" type="Area2D" parent="AccesosCallejones" unique_id=2016419987]
-position = Vector2(480, 150)
+position = Vector2(527, 106)
 collision_layer = 0
 input_pickable = false
 monitorable = false

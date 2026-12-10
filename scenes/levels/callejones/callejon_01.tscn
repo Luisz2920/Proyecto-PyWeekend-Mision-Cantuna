@@ -1,15 +1,41 @@
 [gd_scene format=3 uid="uid://ckvsoeufngwo3"]
 
 [ext_resource type="Texture2D" uid="uid://bod5auluuhn24" path="res://assets/callejones/Callejón colonial iluminado de noche.png" id="1_2tkyf"]
+[ext_resource type="Script" uid="uid://bkvwdkv2kq7gw" path="res://scripts/acertijos/acertijo_espectral.gd" id="1_l2luv"]
+[ext_resource type="Script" uid="uid://blxd228e1msm0" path="res://scripts/acertijos/simbolo_espectral.gd" id="1_yntc6"]
 [ext_resource type="Script" uid="uid://cjy6nb6rfs4tq" path="res://scripts/global/salida_plaza.gd" id="2_2tkyf"]
+[ext_resource type="Texture2D" uid="uid://c7f4kkbj58xu2" path="res://assets/acertijos/callejon_01/circulo_apagado.png" id="2_aytbh"]
 [ext_resource type="PackedScene" uid="uid://bo5rna16g5ovr" path="res://scenes/personajes/jugador.tscn" id="2_vujoe"]
 [ext_resource type="PackedScene" uid="uid://c5ih3e2j66r7f" path="res://scenes/personajes/robot_farol.tscn" id="3_2tkyf"]
 [ext_resource type="Texture2D" uid="uid://dng72hx13iey0" path="res://assets/objetos/Sprite de Orbe Mágico Púrpura.png" id="3_03ee7"]
+[ext_resource type="Texture2D" uid="uid://bsx84bu7l2d4f" path="res://assets/acertijos/callejon_01/circulo_activado.png" id="3_aytbh"]
 [ext_resource type="Script" uid="uid://cmbh5jhh1d48t" path="res://scripts/objetos/anomalia_temporal.gd" id="3_f0rm6"]
 [ext_resource type="Script" uid="uid://bmr5p7c8os0bw" path="res://scripts/global/luz_anomalia.gd" id="4_ylvtl"]
 [ext_resource type="PackedScene" uid="uid://dnwrnqepiu7tq" path="res://scenes/ui/sistema_misiones.tscn" id="5_mkim3"]
+[ext_resource type="Texture2D" uid="uid://c0a1bw1lhyfly" path="res://assets/acertijos/callejon_01/cuadrado_apagado.png" id="5_wypuo"]
 [ext_resource type="PackedScene" uid="uid://b4sigsxxqy4mo" path="res://scenes/ui/sistema_inventario.tscn" id="6_3irmn"]
+[ext_resource type="Texture2D" uid="uid://b05wyx04tr61f" path="res://assets/acertijos/callejon_01/cuadrado_activado.png" id="6_8k7qd"]
+[ext_resource type="Texture2D" uid="uid://bgcdqj05mn6eg" path="res://assets/acertijos/callejon_01/triangulo_apagado.png" id="7_5lxcy"]
+[ext_resource type="Texture2D" uid="uid://cs3eif3aghm47" path="res://assets/acertijos/callejon_01/triangulo_activado.png" id="8_vxkst"]
+[ext_resource type="Script" uid="uid://bs2uu368axyxr" path="res://scripts/acertijos/pista_espectral.gd" id="9_8k7qd"]
 [ext_resource type="PackedScene" uid="uid://dubndldrmqm0h" path="res://scenes/objetos/fragmento_cincel.tscn" id="9_r4sky"]
+[ext_resource type="Texture2D" uid="uid://0snle5rylm23" path="res://assets/acertijos/callejon_01/inscripcion_antigua.png" id="10_5lxcy"]
+[ext_resource type="Script" uid="uid://cuai5t0s2lo3f" path="res://scripts/ui/interfaz_pista.gd" id="21_5lxcy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xwtxl"]
+radius = 65.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jvxyk"]
+size = Vector2(116, 98.25)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qvx41"]
+radius = 65.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1h77v"]
+radius = 65.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xbala"]
+radius = 80.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1h77v"]
 size = Vector2(1036, 30)
@@ -99,8 +125,146 @@ radius = 65.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_jvxyk"]
 radius = 120.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8k7qd"]
+bg_color = Color(0.078431375, 0.105882354, 0.17254902, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7647059, 0.6392157, 0.3882353, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5lxcy"]
+bg_color = Color(0.1882353, 0.16862746, 0.14117648, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7647059, 0.6392157, 0.3882353, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vxkst"]
+bg_color = Color(0.47058824, 0.39215687, 0.2509804, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jqje4"]
+bg_color = Color(0.31764707, 0.26666668, 0.18039216, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
 [node name="Callejon01" type="Node2D" unique_id=132677826]
 y_sort_enabled = true
+
+[node name="AcertijoEspectral" type="Node2D" parent="." unique_id=1029981956 node_paths=PackedStringArray("anomalia")]
+script = ExtResource("1_l2luv")
+anomalia = NodePath("../AnomaliaTemporal")
+
+[node name="Simbolo01" type="Area2D" parent="AcertijoEspectral" unique_id=1389786506]
+z_index = 1
+position = Vector2(-310, 350)
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_yntc6")
+textura_apagada = ExtResource("2_aytbh")
+textura_activada = ExtResource("3_aytbh")
+
+[node name="Sprite2D" type="Sprite2D" parent="AcertijoEspectral/Simbolo01" unique_id=1912432056]
+z_index = -1
+texture_filter = 1
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_aytbh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AcertijoEspectral/Simbolo01" unique_id=1172053140]
+shape = SubResource("CircleShape2D_xwtxl")
+
+[node name="ColisionLapida" type="StaticBody2D" parent="AcertijoEspectral/Simbolo01" unique_id=1793688001]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AcertijoEspectral/Simbolo01/ColisionLapida" unique_id=1695774704]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_jvxyk")
+
+[node name="Simbolo02" type="Area2D" parent="AcertijoEspectral" unique_id=912010245]
+position = Vector2(238, 213)
+script = ExtResource("1_yntc6")
+numero_simbolo = 2
+textura_apagada = ExtResource("5_wypuo")
+textura_activada = ExtResource("6_8k7qd")
+
+[node name="Sprite2D" type="Sprite2D" parent="AcertijoEspectral/Simbolo02" unique_id=1902346533]
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("5_wypuo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AcertijoEspectral/Simbolo02" unique_id=2089508747]
+shape = SubResource("CircleShape2D_qvx41")
+
+[node name="ColisionLapida2" type="StaticBody2D" parent="AcertijoEspectral/Simbolo02" unique_id=1250413941]
+position = Vector2(1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AcertijoEspectral/Simbolo02/ColisionLapida2" unique_id=97564911]
+position = Vector2(-3, -2)
+shape = SubResource("RectangleShape2D_jvxyk")
+
+[node name="Simbolo03" type="Area2D" parent="AcertijoEspectral" unique_id=785608596]
+position = Vector2(-196, 104)
+script = ExtResource("1_yntc6")
+numero_simbolo = 3
+textura_apagada = ExtResource("7_5lxcy")
+textura_activada = ExtResource("8_vxkst")
+
+[node name="Sprite2D" type="Sprite2D" parent="AcertijoEspectral/Simbolo03" unique_id=1547864622]
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("7_5lxcy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AcertijoEspectral/Simbolo03" unique_id=326795997]
+shape = SubResource("CircleShape2D_1h77v")
+
+[node name="ColisionLapida3" type="StaticBody2D" parent="AcertijoEspectral/Simbolo03" unique_id=511334692]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AcertijoEspectral/Simbolo03/ColisionLapida3" unique_id=272902485]
+position = Vector2(2, 0)
+shape = SubResource("RectangleShape2D_jvxyk")
+
+[node name="Pista" type="Area2D" parent="AcertijoEspectral" unique_id=726409970 node_paths=PackedStringArray("interfaz_pista")]
+position = Vector2(230, 500)
+collision_layer = 0
+monitorable = false
+script = ExtResource("9_8k7qd")
+interfaz_pista = NodePath("../../InterfazPista")
+
+[node name="Sprite2D" type="Sprite2D" parent="AcertijoEspectral/Pista" unique_id=2112281533]
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("10_5lxcy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AcertijoEspectral/Pista" unique_id=2056316215]
+shape = SubResource("CircleShape2D_xbala")
+
+[node name="ColisionLapida4" type="StaticBody2D" parent="AcertijoEspectral/Pista" unique_id=1979574864]
+position = Vector2(1, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AcertijoEspectral/Pista/ColisionLapida4" unique_id=1145417369]
+position = Vector2(-1, 2.875)
+shape = SubResource("RectangleShape2D_jvxyk")
 
 [node name="suelo" type="Node2D" parent="." unique_id=1474169909]
 
@@ -108,7 +272,7 @@ y_sort_enabled = true
 z_index = -1
 texture_filter = 1
 texture_repeat = 1
-position = Vector2(2, 25)
+position = Vector2(4, 27)
 texture = ExtResource("1_2tkyf")
 region_rect = Rect2(0, 0, 500, 1200)
 
@@ -140,8 +304,6 @@ polygon = PackedVector2Array(-2, 14, 3, 80, 176, 93, 199, 342, 830, 342, 841, 10
 position = Vector2(2, 782)
 shape = SubResource("RectangleShape2D_1h77v")
 
-[node name="Decoracion" type="Node2D" parent="." unique_id=1627461276]
-
 [node name="PuntoEntrada" type="Marker2D" parent="." unique_id=1505135474]
 position = Vector2(0, 591)
 
@@ -155,8 +317,6 @@ script = ExtResource("2_2tkyf")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SalidaPlaza" unique_id=66170704]
 visibility_layer = 0
 shape = SubResource("RectangleShape2D_qvx41")
-
-[node name="diablillos" type="Node2D" parent="." unique_id=917156071]
 
 [node name="AnomaliaTemporal" type="Node2D" parent="." unique_id=210906177 node_paths=PackedStringArray("fragmento")]
 position = Vector2(0, -300)
@@ -212,5 +372,80 @@ color = Color(0.3137255, 0.34509805, 0.45882353, 1)
 
 [node name="FragmentoCincel" parent="." unique_id=859318790 instance=ExtResource("9_r4sky")]
 position = Vector2(0, -300)
+
+[node name="InterfazPista" type="CanvasLayer" parent="." unique_id=1505682410]
+script = ExtResource("21_5lxcy")
+
+[node name="FondoOscuro" type="ColorRect" parent="InterfazPista" unique_id=928186471]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="PanelPista" type="Panel" parent="InterfazPista" unique_id=1512502070]
+offset_left = 176.0
+offset_top = 124.0
+offset_right = 976.0
+offset_bottom = 524.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8k7qd")
+
+[node name="TituloPista" type="Label" parent="InterfazPista/PanelPista" unique_id=1904650549]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 20.0
+offset_right = 760.0
+offset_bottom = 65.0
+theme_override_colors/font_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+theme_override_font_sizes/font_size = 28
+text = "LA INSCRIPCIÓN OLVIDADA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BotonCerrar" type="Button" parent="InterfazPista/PanelPista" unique_id=1231532678]
+layout_mode = 0
+offset_left = 750.0
+offset_top = 15.0
+offset_right = 785.0
+offset_bottom = 50.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_5lxcy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vxkst")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jqje4")
+text = "X"
+
+[node name="TextoPista" type="RichTextLabel" parent="InterfazPista/PanelPista" unique_id=287210987]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 95.0
+offset_right = 760.0
+offset_bottom = 325.0
+theme_override_colors/default_color = Color(0.90588236, 0.8627451, 0.77254903, 1)
+theme_override_font_sizes/normal_font_size = 22
+theme_override_font_sizes/italics_font_size = 22
+bbcode_enabled = true
+text = "[center][i]«Primero, aquello que no tiene principio ni final.
+
+Después, aquello que posee tres vértices.
+
+Por último, aquello cuyos cuatro lados son iguales.
+
+Solo entonces la energía será liberada.»[/i][/center]"
+scroll_active = false
+
+[node name="IndicadorCerrar" type="Label" parent="InterfazPista/PanelPista" unique_id=411255493]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 345.0
+offset_right = 760.0
+offset_bottom = 375.0
+theme_override_colors/font_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+theme_override_font_sizes/font_size = 18
+text = "[E] Cerrar inscripción"
+horizontal_alignment = 1
 
 [editable path="Jugador"]

@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://5ljkxgsch6gi"]
+
+[ext_resource type="Script" uid="uid://cxhsfn3fwuyi2" path="res://scripts/ui/game_over.gd" id="1_60xr3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g1jf0"]
+bg_color = Color(0.078431375, 0.10980392, 0.16862746, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xwtxl"]
+bg_color = Color(0.14509805, 0.18039216, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qvx41"]
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1h77v"]
+bg_color = Color(0.23921569, 0.27450982, 0.33333334, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="GameOver" type="CanvasLayer" unique_id=1127434898]
+process_mode = 3
+layer = 20
+script = ExtResource("1_60xr3")
+
+[node name="FondoOscuro" type="ColorRect" parent="." unique_id=1276174496]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03137255, 0.039215688, 0.07058824, 0.8509804)
+
+[node name="PanelDerrota" type="Panel" parent="." unique_id=2025977901]
+offset_left = 296.0
+offset_top = 144.0
+offset_right = 856.0
+offset_bottom = 504.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g1jf0")
+
+[node name="TituloDerrota" type="Label" parent="PanelDerrota" unique_id=853277341]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 30.0
+offset_right = 540.0
+offset_bottom = 75.0
+theme_override_colors/font_color = Color(0.8392157, 0.35686275, 0.33333334, 1)
+theme_override_font_sizes/font_size = 32
+text = "¡TE HAN DESCUBIERTO!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="PanelDerrota" unique_id=1372313850]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 80.0
+offset_right = 540.0
+offset_bottom = 110.0
+theme_override_colors/font_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+theme_override_font_sizes/font_size = 20
+text = "Simulación temporal interrumpida"
+horizontal_alignment = 1
+
+[node name="Descripcion" type="Label" parent="PanelDerrota" unique_id=1550382854]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 0
+offset_left = 30.0
+offset_top = 125.0
+offset_right = 530.0
+offset_bottom = 175.0
+theme_override_colors/font_color = Color(0.8352941, 0.8509804, 0.8784314, 1)
+theme_override_font_sizes/font_size = 17
+text = "El guardián ha descubierto tu presencia."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BotonReintentar" type="Button" parent="PanelDerrota" unique_id=1762019869]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 200.0
+offset_right = 430.0
+offset_bottom = 240.0
+theme_override_colors/font_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_xwtxl")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qvx41")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1h77v")
+text = "REINTENTAR"
+
+[node name="BotonRegresar" type="Button" parent="PanelDerrota" unique_id=1028025287]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 265.0
+offset_right = 430.0
+offset_bottom = 313.0
+theme_override_colors/font_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_xwtxl")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qvx41")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1h77v")
+text = "REGRESAR A LA PLAZA"

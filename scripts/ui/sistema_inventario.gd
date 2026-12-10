@@ -31,6 +31,10 @@ const COLOR_BORDE = Color("#786440")
 const COLOR_CASILLA = Color("#202838")
 const COLOR_SELECCION = Color("#51442E")
 
+const TEXTURA_CAMPANA_CUERDA = preload(
+	"res://assets/acertijos/callejon_02/campana_con_cuerda.png"
+)
+
 const INVENTOS = [
 	["farol", "Farol"],
 	["escaner", "Escáner"],
@@ -57,6 +61,7 @@ func _ready() -> void:
 	boton_combinar.disabled = true
 
 	# El farol está disponible desde el principio
+
 	if not Inventario.tiene_objeto("farol"):
 
 		Inventario.agregar_objeto(
@@ -160,6 +165,7 @@ func actualizar_inventario() -> void:
 	)
 
 	# Fragmentos del cincel
+
 	var total_fragmentos: int = 0
 
 	for id in misiones:
@@ -168,13 +174,12 @@ func actualizar_inventario() -> void:
 	titulo_mision.text = "FRAGMENTOS DEL CINCEL · %d/4" % total_fragmentos
 
 	# Crear cuatro casillas de misión
-	var ids_mision: Array = misiones.keys()
 
 	for i in range(4):
 
-		if i < ids_mision.size():
+		var id: String = "fragmento_%d" % (i + 1)
 
-			var id: String = str(ids_mision[i])
+		if misiones.has(id):
 
 			crear_casilla(
 				objetos_mision,
@@ -195,6 +200,7 @@ func actualizar_inventario() -> void:
 			)
 
 	# Crear seis casillas de acertijos
+
 	var ids_acertijos: Array = acertijos.keys()
 
 	for i in range(6):
@@ -222,6 +228,7 @@ func actualizar_inventario() -> void:
 			)
 
 	# Crear cinco casillas de inventos
+
 	for invento in INVENTOS:
 
 		var id: String = invento[0]
@@ -288,24 +295,28 @@ func crear_casilla(
 	casilla.disabled = not disponible
 
 	# Estilo normal
+
 	var normal = crear_estilo(
 		COLOR_CASILLA,
 		COLOR_BORDE
 	)
 
 	# Estilo al pasar el ratón
+
 	var hover = crear_estilo(
 		COLOR_SELECCION,
 		COLOR_DORADO
 	)
 
 	# Estilo al presionar
+
 	var pressed = crear_estilo(
 		Color("#786440"),
 		COLOR_DORADO
 	)
 
 	# Estilo bloqueado
+
 	var disabled = crear_estilo(
 		Color("#19202D"),
 		Color("#414957")
@@ -389,11 +400,26 @@ func seleccionar_objeto(id: String) -> void:
 		primer_objeto = ""
 		objeto_seleccionado = ""
 
-		objetos_combinados.emit(id_anterior, id)
+		if combinar_objetos(id_anterior, id):
 
-		actualizar_inventario()
+			objeto_seleccionado = "campana_con_cuerda"
 
-		descripcion.text = "Combinación seleccionada. No hay una receta implementada todavía."
+			actualizar_inventario()
+
+			objetos_combinados.emit(id_anterior, id)
+
+			descripcion.text = (
+				"[color=#E5C37B][b]"
+				+ "¡Combinación exitosa!"
+				+ "[/b][/color]\n"
+				+ "Has creado una campana con cuerda."
+			)
+
+		else:
+
+			actualizar_inventario()
+
+			descripcion.text = "Estos objetos no se pueden combinar."
 
 		return
 
@@ -475,7 +501,7 @@ func usar_objeto() -> void:
 	descripcion.text = "Este objeto debe utilizarse en el lugar adecuado."
 
 
-# COMBINAR OBJETOS
+# INICIAR COMBINACIÓN DE OBJETOS
 
 func iniciar_combinacion() -> void:
 
@@ -495,3 +521,44 @@ func iniciar_combinacion() -> void:
 	combinando = true
 
 	actualizar_inventario()
+
+
+# RECETAS DE COMBINACIÓN
+
+func combinar_objetos(id_1: String, id_2: String) -> bool:
+
+	# RECETA 1: CAMPANA + CUERDA
+
+	var receta_correcta: bool = (
+		(id_1 == "campana" and id_2 == "cuerda")
+		or
+		(id_1 == "cuerda" and id_2 == "campana")
+	)
+
+	if not receta_correcta:
+		return false
+
+	if not Inventario.tiene_objeto("campana"):
+		return false
+
+	if not Inventario.tiene_objeto("cuerda"):
+		return false
+
+	# Eliminar los objetos originales
+
+	Inventario.quitar_objeto("campana")
+	Inventario.quitar_objeto("cuerda")
+
+	# Agregar el nuevo objeto
+
+	Inventario.agregar_objeto(
+		"campana_con_cuerda",
+		"Campana con cuerda",
+		Inventario.Categoria.ACERTIJO,
+		1,
+		"Una campana antigua atada a una cuerda resistente. Podría colgarse de algún gancho."
+	)
+
+	print("Combinación exitosa: Campana con cuerda")
+
+	return true
