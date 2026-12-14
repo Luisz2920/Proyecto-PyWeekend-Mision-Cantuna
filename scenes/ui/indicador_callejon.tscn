@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://gcft78gjfax7"]
+
+[ext_resource type="Script" uid="uid://d0fijomqlpq1m" path="res://scripts/ui/indicador_callejon.gd" id="1_q6kxc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g1jf0"]
+bg_color = Color(0.078431375, 0.10980392, 0.16862746, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="IndicadorCallejon" type="Node2D" unique_id=1599032167]
+z_index = 10
+script = ExtResource("1_q6kxc")
+
+[node name="PanelIndicador" type="Panel" parent="." unique_id=2104674925]
+offset_left = -90.0
+offset_top = -85.0
+offset_right = 90.0
+offset_bottom = -25.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g1jf0")
+
+[node name="NombreCallejon" type="Label" parent="PanelIndicador" unique_id=1222979369]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 180.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+theme_override_font_sizes/font_size = 20
+text = "CALLEJÓN I"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EstadoCallejon" type="Label" parent="PanelIndicador" unique_id=1643551981]
+layout_mode = 0
+offset_top = 31.0
+offset_right = 180.0
+offset_bottom = 55.0
+theme_override_font_sizes/font_size = 13
+text = "OBJETIVO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Flecha" type="Label" parent="." unique_id=1843820305]
+offset_left = -20.0
+offset_top = -28.0
+offset_right = 20.0
+theme_override_colors/font_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+theme_override_font_sizes/font_size = 24
+text = "	▼"
+horizontal_alignment = 1
+vertical_alignment = 1

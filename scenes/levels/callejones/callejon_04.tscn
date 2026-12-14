@@ -1,0 +1,264 @@
+[gd_scene format=3 uid="uid://dmls0wdkl5yrb"]
+
+[ext_resource type="Texture2D" uid="uid://c6r4r52iw065c" path="res://assets/callejones/callejon_04.png" id="1_dvjjt"]
+[ext_resource type="PackedScene" uid="uid://dnfq2lq5ei0oi" path="res://scenes/personajes/diablillo.tscn" id="8_vq714"]
+[ext_resource type="Script" uid="uid://cjy6nb6rfs4tq" path="res://scripts/global/salida_plaza.gd" id="11_21avh"]
+[ext_resource type="Texture2D" uid="uid://ckgpp1g2kuha4" path="res://assets/objetos/cincel/fragmento_4.png" id="11_kbjg1"]
+[ext_resource type="Script" uid="uid://cmbh5jhh1d48t" path="res://scripts/objetos/anomalia_temporal.gd" id="12_aokgd"]
+[ext_resource type="Texture2D" uid="uid://dng72hx13iey0" path="res://assets/objetos/Sprite de Orbe Mágico Púrpura.png" id="13_vxvq4"]
+[ext_resource type="Script" uid="uid://guer0rgkbfrf" path="res://scripts/personajes/enemigo_combate.gd" id="14_kbjg1"]
+[ext_resource type="Script" uid="uid://bmr5p7c8os0bw" path="res://scripts/global/luz_anomalia.gd" id="14_lvb5c"]
+[ext_resource type="PackedScene" uid="uid://bo5rna16g5ovr" path="res://scenes/personajes/jugador.tscn" id="15_hcuwm"]
+[ext_resource type="Script" uid="uid://dxe5ko5ciot2l" path="res://scripts/global/sistema_combate.gd" id="15_kbjg1"]
+[ext_resource type="PackedScene" uid="uid://c5ih3e2j66r7f" path="res://scenes/personajes/robot_farol.tscn" id="16_wnmwq"]
+[ext_resource type="PackedScene" uid="uid://dnwrnqepiu7tq" path="res://scenes/ui/sistema_misiones.tscn" id="17_w77pj"]
+[ext_resource type="PackedScene" uid="uid://b4sigsxxqy4mo" path="res://scenes/ui/sistema_inventario.tscn" id="18_mltty"]
+[ext_resource type="PackedScene" uid="uid://dubndldrmqm0h" path="res://scenes/objetos/fragmento_cincel.tscn" id="19_67flj"]
+[ext_resource type="PackedScene" uid="uid://5ljkxgsch6gi" path="res://scenes/ui/game_over.tscn" id="21_mo0og"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1h77v"]
+size = Vector2(1170, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qvx41"]
+size = Vector2(343, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ylvtl"]
+atlas = ExtResource("13_vxvq4")
+region = Rect2(0, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r4sky"]
+atlas = ExtResource("13_vxvq4")
+region = Rect2(443, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f0rm6"]
+atlas = ExtResource("13_vxvq4")
+region = Rect2(886, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4kwri"]
+atlas = ExtResource("13_vxvq4")
+region = Rect2(1329, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yntc6"]
+atlas = ExtResource("13_vxvq4")
+region = Rect2(0, 443, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aytbh"]
+atlas = ExtResource("13_vxvq4")
+region = Rect2(443, 443, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fr3fl"]
+atlas = ExtResource("13_vxvq4")
+region = Rect2(886, 443, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mcng"]
+atlas = ExtResource("13_vxvq4")
+region = Rect2(1329, 443, 443, 443)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qvx41"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ylvtl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r4sky")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f0rm6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4kwri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yntc6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aytbh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fr3fl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7mcng")
+}],
+"loop": 1,
+"name": &"energia",
+"speed": 8.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_drknf"]
+offsets = PackedFloat32Array(0, 0.99722224)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gwjgk"]
+gradient = SubResource("Gradient_drknf")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g1jf0"]
+radius = 65.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jvxyk"]
+radius = 120.0
+
+[node name="Callejon04" type="Node2D" unique_id=132677826]
+y_sort_enabled = true
+
+[node name="suelo" type="Node2D" parent="." unique_id=1474169909]
+
+[node name="TexturaSuelo" type="Sprite2D" parent="suelo" unique_id=1290120572]
+z_index = -1
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(4, 27)
+texture = ExtResource("1_dvjjt")
+region_rect = Rect2(0, 0, 500, 1200)
+
+[node name="paredes" type="Node2D" parent="." unique_id=68731007]
+
+[node name="ParedIzquierda" type="StaticBody2D" parent="paredes" unique_id=1126784244]
+position = Vector2(-1, -3)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="paredes/ParedIzquierda" unique_id=1354090456]
+position = Vector2(-840, -746)
+polygon = PackedVector2Array(2, 309, 10, 1249, 731, 1245, 731, 1141, 728, 1086, 713, 1078, 699, 1087, 690.7009, 1140.2859, 608.7232, 1138.833, 607, 1064, 575, 1043, 539, 1067, 552.76526, 1137.8414, 336, 1134, 294, 1098, 255, 1093, 242, 1104, 224, 1108, 200, 1153, 211, 1045, 98, 1039, 98, 1018, 77, 1001, 58, 992, 37, 987, 17, 992, 16, 960, 73.66983, 888.0894, 80, 904, 93, 895, 103, 888, 94.38881, 862.3979, 106, 848, 170, 843, 163, 799, 159, 788, 141, 760, 128, 689, 145, 692, 245, 552, 290, 548, 305, 514, 271, 460, 10, 312)
+
+[node name="ParedDerecha" type="StaticBody2D" parent="paredes" unique_id=232075614]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="paredes/ParedDerecha" unique_id=545839922]
+position = Vector2(858, -601)
+scale = Vector2(0.6, 0.6)
+polygon = PackedVector2Array(-253.33337, 1175, -260, 1196.6666, -255, 1263.3333, -245, 1281.6666, -223.33337, 1283.3333, -145, 1276.6666, -35, 1405, -41.666748, 1480, -376.66675, 1495, -340, 1553.3333, -345, 1626.6666, -371.66675, 1580, -390, 1605, -411.6667, 1566.6666, -465, 1576.6666, -493.33337, 1576.6666, -523.3334, 1598.3333, -560, 1646.6666, -925.19775, 1647.5614, -920, 1530, -990, 1493.3333, -1031.6667, 1538.3333, -1030.4983, 1647.8196, -1165.3154, 1648.15, -1208.3334, 1546.6666, -1240, 1648.3333, -1236.6666, 1820, -38.333374, 1831.6666, -38.333374, 1803.3333, -26.666748, 253.33331, -285, 270, -303.33337, 641.6666, -238.33337, 780, -258.33337, 921.6666, -215, 949.99994, -218.33337, 1120, -188.33337, 1150)
+
+[node name="ParedSuperior" type="StaticBody2D" parent="paredes" unique_id=1213849958]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="paredes/ParedSuperior" unique_id=1746931991]
+position = Vector2(-650, -345)
+polygon = PackedVector2Array(-175, -92, -186, 127, 146, 116, 861, 122, 1285, 123, 1494, -94, -6, -98)
+
+[node name="ParedInferior" type="StaticBody2D" parent="paredes" unique_id=983129239]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="paredes/ParedInferior" unique_id=1342703399]
+position = Vector2(-35, 479)
+shape = SubResource("RectangleShape2D_1h77v")
+
+[node name="PuntoEntrada" type="Marker2D" parent="." unique_id=1505135474]
+position = Vector2(-22, 351)
+
+[node name="SalidaPlaza" type="Area2D" parent="." unique_id=615553326]
+position = Vector2(-42, 466)
+collision_layer = 0
+input_pickable = false
+monitorable = false
+script = ExtResource("11_21avh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SalidaPlaza" unique_id=66170704]
+visibility_layer = 0
+position = Vector2(1, 2)
+shape = SubResource("RectangleShape2D_qvx41")
+
+[node name="AnomaliaTemporal" type="Node2D" parent="." unique_id=210906177 node_paths=PackedStringArray("fragmento")]
+position = Vector2(-1, -163)
+script = ExtResource("12_aokgd")
+numero_callejon = 4
+fragmento = NodePath("../FragmentoCincel")
+
+[node name="EnergiaTemporal" type="AnimatedSprite2D" parent="AnomaliaTemporal" unique_id=1689658275]
+z_index = 1
+texture_filter = 1
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_qvx41")
+animation = &"energia"
+
+[node name="LuzAnomalia" type="PointLight2D" parent="AnomaliaTemporal" unique_id=2087847031]
+color = Color(0.7058824, 0.36078432, 1, 1)
+energy = 1.5
+texture = SubResource("GradientTexture2D_gwjgk")
+texture_scale = 1.2
+script = ExtResource("14_lvb5c")
+
+[node name="BarreraTemporal" type="StaticBody2D" parent="AnomaliaTemporal" unique_id=208980385]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnomaliaTemporal/BarreraTemporal" unique_id=1883842878]
+shape = SubResource("CircleShape2D_g1jf0")
+
+[node name="AreaInteraccion" type="Area2D" parent="AnomaliaTemporal" unique_id=573428941]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnomaliaTemporal/AreaInteraccion" unique_id=834064268]
+shape = SubResource("CircleShape2D_jvxyk")
+
+[node name="Jugador" parent="." unique_id=2142358104 instance=ExtResource("15_hcuwm")]
+position = Vector2(-21, 349.9999)
+
+[node name="Camera2D" parent="Jugador" index="3" unique_id=1270209256]
+zoom = Vector2(1.5, 1.5)
+limit_left = -832
+limit_top = -443
+limit_right = 839
+limit_bottom = 497
+position_smoothing_enabled = false
+
+[node name="CollisionShape2D" parent="Jugador/AreaInteraccion" parent_id_path=PackedInt32Array(2142358104, 527023722) index="0" unique_id=31994386]
+position = Vector2(2.352959, 33.529446)
+
+[node name="RobotFarol" parent="." unique_id=1396676928 instance=ExtResource("16_wnmwq")]
+position = Vector2(67, 332)
+
+[node name="AmbienteNocturno" type="CanvasModulate" parent="." unique_id=982670822]
+color = Color(0.3137255, 0.34509805, 0.45882353, 1)
+
+[node name="SistemaMisiones" parent="." unique_id=1495335589 instance=ExtResource("17_w77pj")]
+
+[node name="SistemaInventario" parent="." unique_id=113146054 instance=ExtResource("18_mltty")]
+
+[node name="FragmentoCincel" parent="." unique_id=859318790 instance=ExtResource("19_67flj")]
+position = Vector2(1, -166)
+numero_fragmento = 4
+textura_fragmento = ExtResource("11_kbjg1")
+
+[node name="GameOver" parent="." unique_id=1127434898 instance=ExtResource("21_mo0og")]
+
+[node name="Enemigos" type="Node2D" parent="." unique_id=769834130]
+y_sort_enabled = true
+
+[node name="Enemigo03" parent="Enemigos" unique_id=1072858388 instance=ExtResource("8_vq714")]
+position = Vector2(350, -80)
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("14_kbjg1")
+vida_maxima = 2
+velocidad = 85.0
+distancia_ataque = 40.0
+dano = 1
+
+[node name="Enemigo02" parent="Enemigos" unique_id=2112931625 instance=ExtResource("8_vq714")]
+position = Vector2(0, 60)
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("14_kbjg1")
+vida_maxima = 2
+velocidad = 85.0
+distancia_ataque = 27.0
+dano = 1
+
+[node name="Enemigo01" parent="Enemigos" unique_id=1647834985 instance=ExtResource("8_vq714")]
+position = Vector2(-350, -80)
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("14_kbjg1")
+vida_maxima = 2
+velocidad = 85.0
+distancia_ataque = 40.0
+dano = 1
+
+[node name="SistemaCombate" type="Node2D" parent="." unique_id=2140432112 node_paths=PackedStringArray("anomalia", "contenedor_enemigos")]
+script = ExtResource("15_kbjg1")
+anomalia = NodePath("../AnomaliaTemporal")
+contenedor_enemigos = NodePath("../Enemigos")
+
+[editable path="Jugador"]

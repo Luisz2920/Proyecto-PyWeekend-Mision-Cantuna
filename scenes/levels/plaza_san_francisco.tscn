@@ -11,6 +11,10 @@
 [ext_resource type="Script" uid="uid://b016plwl1154d" path="res://scripts/global/acceso_callejon_01.gd" id="9_iyiqk"]
 [ext_resource type="Script" uid="uid://chq4gudns304t" path="res://scripts/global/acceso_callejon_02.gd" id="10_kdopb"]
 [ext_resource type="PackedScene" uid="uid://b4sigsxxqy4mo" path="res://scenes/ui/sistema_inventario.tscn" id="10_l6h24"]
+[ext_resource type="Script" uid="uid://c7j8v4th3q31f" path="res://scripts/global/acceso_callejon_03.gd" id="11_i1r4a"]
+[ext_resource type="PackedScene" uid="uid://gcft78gjfax7" path="res://scenes/ui/indicador_callejon.tscn" id="12_gv3y3"]
+[ext_resource type="Script" uid="uid://d1eutptytgg3l" path="res://scripts/global/acceso_callejon_04.gd" id="12_ip33b"]
+[ext_resource type="PackedScene" uid="uid://bj8sf323628rr" path="res://scenes/ui/sistema_notificaciones.tscn" id="13_ygh58"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g1jf0"]
 size = Vector2(1238.0938, 148)
@@ -215,7 +219,7 @@ tipo = 1
 
 [node name="Inquieto01" parent="diablillos" unique_id=1749965246 instance=ExtResource("8_qq4hc")]
 z_index = 1
-position = Vector2(-17, -479)
+position = Vector2(-10, -438)
 tipo = 3
 
 [node name="AccesosCallejones" type="Node2D" parent="." unique_id=1129697435]
@@ -249,6 +253,8 @@ position = Vector2(-535, 129)
 collision_layer = 0
 input_pickable = false
 monitorable = false
+script = ExtResource("11_i1r4a")
+numero_callejon = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AccesosCallejones/AccesoCallejon03" unique_id=848790288]
 shape = SubResource("RectangleShape2D_1h77v")
@@ -258,8 +264,30 @@ position = Vector2(527, 106)
 collision_layer = 0
 input_pickable = false
 monitorable = false
+script = ExtResource("12_ip33b")
+numero_callejon = 4
+desplazamiento_regreso = Vector2(-100, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AccesosCallejones/AccesoCallejon04" unique_id=1028191664]
 shape = SubResource("RectangleShape2D_1h77v")
 
 [node name="SistemaInventario" parent="." unique_id=113146054 instance=ExtResource("10_l6h24")]
+
+[node name="IndicadoresCallejones" type="Node2D" parent="." unique_id=879356145]
+
+[node name="IndicadorCallejon01" parent="IndicadoresCallejones" unique_id=1599032167 instance=ExtResource("12_gv3y3")]
+position = Vector2(-546, -382)
+
+[node name="IndicadorCallejon02" parent="IndicadoresCallejones" unique_id=1093436302 instance=ExtResource("12_gv3y3")]
+position = Vector2(535, -363)
+numero_callejon = 2
+
+[node name="IndicadorCallejon03" parent="IndicadoresCallejones" unique_id=619532294 instance=ExtResource("12_gv3y3")]
+position = Vector2(-534, 134)
+numero_callejon = 3
+
+[node name="IndicadorCallejon04" parent="IndicadoresCallejones" unique_id=1475160185 instance=ExtResource("12_gv3y3")]
+position = Vector2(528, 110)
+numero_callejon = 4
+
+[node name="SistemaNotificaciones" parent="." unique_id=1607206963 instance=ExtResource("13_ygh58")]

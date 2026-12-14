@@ -1,4 +1,3 @@
-
 extends CanvasLayer
 
 signal dialogo_iniciado
@@ -31,8 +30,10 @@ func _ready() -> void:
 	indicador.hide()
 
 
-# Compatibilidad con los diálogos de un solo personaje
-func iniciar_dialogo(nombre_personaje: String, nuevos_dialogos: Array[String]) -> void:
+func iniciar_dialogo(
+	nombre_personaje: String,
+	nuevos_dialogos: Array[String]
+) -> void:
 
 	var conversacion: Array[Dictionary] = []
 
@@ -46,8 +47,9 @@ func iniciar_dialogo(nombre_personaje: String, nuevos_dialogos: Array[String]) -
 	iniciar_conversacion(conversacion)
 
 
-# Conversaciones entre varios personajes
-func iniciar_conversacion(conversacion: Array[Dictionary]) -> void:
+func iniciar_conversacion(
+	conversacion: Array[Dictionary]
+) -> void:
 
 	if dialogo_activo or conversacion.is_empty():
 		return
@@ -68,17 +70,25 @@ func mostrar_frase() -> void:
 
 	var frase: Dictionary = frases[indice]
 
-	# Ejecutar una acción sin diálogo
+	# Acciones y pausas narrativas
 	if frase.has("accion"):
 
 		en_pausa = true
 		escribiendo = false
 		hablante_actual = ""
 
-		panel.hide()
+		nombre.text = ""
+		nombre.modulate = Color.WHITE
+
+		panel.show()
 		indicador.hide()
 
-		accion_narrativa.emit(str(frase["accion"]))
+		texto.text = "..."
+		texto.visible_characters = -1
+
+		accion_narrativa.emit(
+			str(frase["accion"])
+		)
 
 		await get_tree().create_timer(
 			float(frase.get("duracion", 2.0))
@@ -93,23 +103,34 @@ func mostrar_frase() -> void:
 
 		return
 
-	# Identificar quién está hablando
-	hablante_actual = str(frase["personaje"])
+	# Identificar personaje
+	hablante_actual = str(
+		frase.get("personaje", "")
+	)
 
 	nombre.text = hablante_actual
 
-	# Cambiar el color según el personaje
-	if hablante_actual == "Estudiante":
+	# Colores de personajes
+	match hablante_actual:
 
-		nombre.modulate = Color("#8DC8FF")
+		"Estudiante":
+			nombre.modulate = Color("#8DC8FF")
 
-	else:
+		"Robot":
+			nombre.modulate = Color("#71E5E8")
 
-		nombre.modulate = Color.WHITE
+		"Cantuña":
+			nombre.modulate = Color("#E5C37B")
+
+		"Diablo":
+			nombre.modulate = Color("#FF5555")
+
+		_:
+			nombre.modulate = Color.WHITE
 
 	panel.show()
 
-	texto.text = str(frase["texto"])
+	texto.text = str(frase.get("texto", "..."))
 	texto.visible_characters = 0
 
 	caracteres = 0.0

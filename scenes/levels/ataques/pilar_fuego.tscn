@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cdld3rfgq13a6"]
+
+[ext_resource type="Texture2D" uid="uid://c6ftsbifnwwf4" path="res://assets/batalla_final/PilarAnimado.png" id="1_p7urr"]
+[ext_resource type="Script" uid="uid://bnyqqohq7fe04" path="res://scripts/batalla_final/pilar_fuego.gd" id="1_yi4jm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yi4jm"]
+atlas = ExtResource("1_p7urr")
+region = Rect2(0, 0, 128, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7olem"]
+atlas = ExtResource("1_p7urr")
+region = Rect2(128, 0, 128, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wniw"]
+atlas = ExtResource("1_p7urr")
+region = Rect2(256, 0, 128, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jgt11"]
+atlas = ExtResource("1_p7urr")
+region = Rect2(384, 0, 128, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g1jf0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yi4jm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7olem")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3wniw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jgt11")
+}],
+"loop": 1,
+"name": &"fuego",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vwwts"]
+size = Vector2(124, 570)
+
+[node name="PilarFuego" type="Area2D" unique_id=1410549185]
+script = ExtResource("1_yi4jm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=742097437]
+sprite_frames = SubResource("SpriteFrames_g1jf0")
+animation = &"fuego"
+frame_progress = 0.66801196
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=764765321]
+position = Vector2(9, 6)
+shape = SubResource("RectangleShape2D_vwwts")
+
+[node name="Timer" type="Timer" parent="." unique_id=618525217]
+wait_time = 2.0
+one_shot = true

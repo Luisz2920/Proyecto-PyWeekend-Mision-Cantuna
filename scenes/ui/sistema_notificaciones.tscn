@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bj8sf323628rr"]
+
+[ext_resource type="Script" uid="uid://bs8woadlbbjtl" path="res://scripts/ui/sistema_notificaciones.gd" id="1_oyc1f"]
+[ext_resource type="Texture2D" uid="uid://bv0aityg1hamq" path="res://assets/ui/icono_robot.png" id="2_mqqia"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kbl26"]
+bg_color = Color(0.078431375, 0.10980392, 0.16862746, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="SistemaNotificaciones" type="CanvasLayer" unique_id=1607206963]
+layer = 5
+script = ExtResource("1_oyc1f")
+
+[node name="PanelNotificacion" type="Panel" parent="." unique_id=603749049]
+offset_left = 30.0
+offset_top = 490.0
+offset_right = 570.0
+offset_bottom = 600.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kbl26")
+
+[node name="IconoRobot" type="TextureRect" parent="PanelNotificacion" unique_id=353419554]
+texture_filter = 1
+layout_mode = 0
+offset_left = 12.0
+offset_top = 15.0
+offset_right = 92.0
+offset_bottom = 95.0
+mouse_filter = 2
+texture = ExtResource("2_mqqia")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NombreEmisor" type="Label" parent="PanelNotificacion" unique_id=1530684264]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 10.0
+offset_right = 525.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+theme_override_font_sizes/font_size = 20
+text = "Robot asistente"
+
+[node name="Mensaje" type="Label" parent="PanelNotificacion" unique_id=92621039]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 0
+offset_left = 105.0
+offset_top = 42.0
+offset_right = 525.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 17
+text = "Primero debemos recuperar el fragmento del callejón anterior."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Temporizador" type="Timer" parent="." unique_id=133601511]
+wait_time = 4.0
+one_shot = true

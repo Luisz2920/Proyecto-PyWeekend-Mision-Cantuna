@@ -14,7 +14,17 @@ var resuelta: bool = false
 func _ready() -> void:
 
 	if GestorEscenas.callejon_completado(numero_callejon):
+
 		queue_free()
+		return
+
+	# Restaurar el segundo acertijo
+
+	if numero_callejon == 2:
+
+		if GestorEscenas.guardian_distraido:
+
+			call_deferred("resolver_anomalia")
 
 
 func resolver_anomalia() -> void:
@@ -26,6 +36,7 @@ func resolver_anomalia() -> void:
 		return
 
 	if not is_instance_valid(fragmento):
+
 		push_warning("Fragmento no asignado")
 		return
 

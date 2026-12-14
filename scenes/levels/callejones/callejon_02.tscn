@@ -140,8 +140,8 @@ collision_layer = 0
 monitorable = false
 script = ExtResource("1_2ft0b")
 id_objeto = "campana"
-nombre_objeto = "Campana antigua"
-descripcion = "Una pequeña campana de bronce. Parece que todavía puede utilizarse."
+nombre_objeto = "Campana"
+descripcion = "Una campana que podría servir para distraer al guardián."
 
 [node name="Sprite2D" type="Sprite2D" parent="AcertijoGuardian/Campana" unique_id=1719112459]
 texture_filter = 1
@@ -159,8 +159,8 @@ collision_layer = 0
 monitorable = false
 script = ExtResource("1_2ft0b")
 id_objeto = "cuerda"
-nombre_objeto = "Cuerda antigua"
-descripcion = "Una cuerda resistente que podría servir para colgar algún objeto."
+nombre_objeto = "Cuerda"
+descripcion = "Una cuerda resistente que puede combinarse con la campana."
 
 [node name="Sprite2D" type="Sprite2D" parent="AcertijoGuardian/Cuerda" unique_id=173105057]
 texture_filter = 1
@@ -175,9 +175,6 @@ position = Vector2(42, 280)
 collision_layer = 0
 monitorable = false
 script = ExtResource("1_2ft0b")
-id_objeto = "cuerda"
-nombre_objeto = "Cuerda antigua"
-descripcion = "Una cuerda resistente que podría servir para colgar algún objeto."
 
 [node name="Sprite2D" type="Sprite2D" parent="AcertijoGuardian/Cuerda/Cuerda" unique_id=20439013]
 texture_filter = 1
@@ -231,11 +228,15 @@ stream = ExtResource("7_js4iw")
 volume_db = -5.0
 max_distance = 800.0
 
-[node name="Guardian" parent="AcertijoGuardian" unique_id=1647834985 node_paths=PackedStringArray("punto_distraccion") instance=ExtResource("8_bdnuq")]
+[node name="Guardian" parent="AcertijoGuardian" unique_id=1647834985 node_paths=PackedStringArray("punto_distraccion", "punto_patrulla_a", "punto_patrulla_b") instance=ExtResource("8_bdnuq")]
 position = Vector2(-431, 66)
 script = ExtResource("9_o6vvk")
 velocidad = 65.0
 punto_distraccion = NodePath("../PuntoDistraccion")
+punto_patrulla_a = NodePath("../PuntoPatrullaA")
+punto_patrulla_b = NodePath("../PuntoPatrullaB")
+velocidad_patrulla = 35.0
+tiempo_descanso = 2.0
 tiempo_sospecha = 1.0
 velocidad_persecucion = 190.0
 distancia_captura = 25.0
@@ -247,7 +248,7 @@ monitorable = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="AcertijoGuardian/Guardian/AreaDeteccion" unique_id=1799037253]
 position = Vector2(-19, -4)
-polygon = PackedVector2Array(20, 6, -67, 95, -8, 112, 54, 112, 110, 92)
+polygon = PackedVector2Array(-62, -53, -83, -17, -80, 129, 257, 110, 449, 16, 363, -92, 154, -187)
 
 [node name="IndicadorAlerta" type="Label" parent="AcertijoGuardian/Guardian" unique_id=1996063161]
 z_index = 10
@@ -262,6 +263,12 @@ vertical_alignment = 1
 
 [node name="PuntoDistraccion" type="Marker2D" parent="AcertijoGuardian" unique_id=1426121395]
 position = Vector2(219, 83)
+
+[node name="PuntoPatrullaA" type="Marker2D" parent="AcertijoGuardian" unique_id=1077622799]
+position = Vector2(-500, 138)
+
+[node name="PuntoPatrullaB" type="Marker2D" parent="AcertijoGuardian" unique_id=746553350]
+position = Vector2(-160, 1)
 
 [node name="suelo" type="Node2D" parent="." unique_id=1474169909]
 
@@ -373,7 +380,6 @@ position = Vector2(-427, 355)
 color = Color(0.3137255, 0.34509805, 0.45882353, 1)
 
 [node name="SistemaMisiones" parent="." unique_id=1495335589 instance=ExtResource("18_cbo2b")]
-visible = false
 
 [node name="SistemaInventario" parent="." unique_id=113146054 instance=ExtResource("19_2ufnk")]
 

@@ -1,0 +1,294 @@
+[gd_scene format=3 uid="uid://bt55jgluhrcq3"]
+
+[ext_resource type="Script" uid="uid://do5hdnjkaqvac" path="res://scripts/batalla_final/batalla_final.gd" id="1_a4trl"]
+[ext_resource type="Texture2D" uid="uid://d3a5t10tklk08" path="res://assets/tilesets/Patio de piedra iluminado por faroles.png" id="1_rcuum"]
+[ext_resource type="PackedScene" uid="uid://bo5rna16g5ovr" path="res://scenes/personajes/jugador.tscn" id="2_jiw6u"]
+[ext_resource type="PackedScene" uid="uid://bfmsm07sdoyh7" path="res://scenes/cinematics/cinematica_final.tscn" id="2_oxoas"]
+[ext_resource type="PackedScene" uid="uid://c5ih3e2j66r7f" path="res://scenes/personajes/robot_farol.tscn" id="3_oxoas"]
+[ext_resource type="PackedScene" uid="uid://5ljkxgsch6gi" path="res://scenes/ui/game_over.tscn" id="3_t2m7p"]
+[ext_resource type="PackedScene" uid="uid://cs1dwv4jph5de" path="res://scenes/personajes/cantuna.tscn" id="4_t2m7p"]
+[ext_resource type="PackedScene" uid="uid://bolbjcppqptew" path="res://scenes/ui/sistema_dialogo.tscn" id="5_4ssrg"]
+[ext_resource type="PackedScene" uid="uid://dnwrnqepiu7tq" path="res://scenes/ui/sistema_misiones.tscn" id="6_nt12g"]
+[ext_resource type="Texture2D" uid="uid://cq7id8unuu6s0" path="res://assets/tilesets/Iglesia de San Francisco en construcción.png" id="7_u1nmg"]
+[ext_resource type="Texture2D" uid="uid://guuwskfrhhc4" path="res://assets/batalla_final/Muerte.png" id="10_5na2a"]
+[ext_resource type="Texture2D" uid="uid://bhxbfog6xpo7k" path="res://assets/batalla_final/Normal.png" id="11_ei1dg"]
+[ext_resource type="Script" uid="uid://bpeojqh52rdvu" path="res://scripts/batalla_final/generador_ataques.gd" id="12_ei1dg"]
+[ext_resource type="PackedScene" uid="uid://b4sigsxxqy4mo" path="res://scenes/ui/sistema_inventario.tscn" id="13_pm41j"]
+[ext_resource type="PackedScene" uid="uid://cdld3rfgq13a6" path="res://scenes/levels/ataques/pilar_fuego.tscn" id="14_rcuum"]
+[ext_resource type="PackedScene" uid="uid://bj8sf323628rr" path="res://scenes/ui/sistema_notificaciones.tscn" id="15_tlxe0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g1jf0"]
+size = Vector2(1238.0938, 148)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jvxyk"]
+size = Vector2(1158.75, 90.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xwtxl"]
+size = Vector2(55, 1257)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qvx41"]
+size = Vector2(59.75, 1275)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g1jf0"]
+polygon = PackedVector2Array(-584, -324, -584, -288, 571, -287, 569, -323)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_jvxyk"]
+polygon = PackedVector2Array(-576, 288, -577, 317, 78.87363, 316.99997, 571, 317, 570, 289, 131, 288)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_xwtxl"]
+polygon = PackedVector2Array(-583, 315, -531, 315, -531, -322, -582, -322)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_qvx41"]
+polygon = PackedVector2Array(574, 318, 522, 317, 525, -324, 570, -324)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8jb7b"]
+size = Vector2(707.5, 563.5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g1jf0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_5na2a")
+}],
+"loop": 2,
+"name": &"muerte",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_ei1dg")
+}],
+"loop": 1,
+"name": &"normal",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a4trl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rcuum"]
+bg_color = Color(0.0627451, 0.1764706, 0.2509804, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.39607844, 0.8666667, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0.53333336, 0.8, 1)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jiw6u"]
+bg_color = Color(0, 0.4862745, 0.61960787, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t2m7p"]
+bg_color = Color(0.1254902, 0.32941177, 0.42352942, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.64705884, 0.9529412, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ssrg"]
+bg_color = Color(0.14509805, 0.1764706, 0.21960784, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.27450982, 0.33333334, 0.40784314, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="batalla_final" type="Node2D" unique_id=239812798]
+y_sort_enabled = true
+script = ExtResource("1_a4trl")
+modo_prueba = false
+escena_final = ExtResource("2_oxoas")
+escena_game_over = ExtResource("3_t2m7p")
+
+[node name="PatioDePiedraIluminadoPorFaroles" type="Sprite2D" parent="." unique_id=1396359662]
+z_index = -1
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(0, -318)
+scale = Vector2(0.859, 1.406)
+texture = ExtResource("1_rcuum")
+
+[node name="Jugador" parent="." unique_id=2142358104 instance=ExtResource("2_jiw6u")]
+position = Vector2(13.999996, 157.99997)
+
+[node name="paredes" type="StaticBody2D" parent="." unique_id=1847036782]
+position = Vector2(2, -65)
+
+[node name="ParedSuperior" type="CollisionShape2D" parent="paredes" unique_id=317224039]
+position = Vector2(-0.046875, -834)
+shape = SubResource("RectangleShape2D_g1jf0")
+
+[node name="ParedInferior" type="CollisionShape2D" parent="paredes" unique_id=1797905528]
+position = Vector2(-4, 403.25)
+shape = SubResource("RectangleShape2D_jvxyk")
+
+[node name="ParedIzquierda" type="CollisionShape2D" parent="paredes" unique_id=1975933149]
+position = Vector2(-613, -215)
+shape = SubResource("RectangleShape2D_xwtxl")
+
+[node name="ParedDerecha" type="CollisionShape2D" parent="paredes" unique_id=38223291]
+position = Vector2(603, -209)
+shape = SubResource("RectangleShape2D_qvx41")
+
+[node name="SombraSuperior" type="LightOccluder2D" parent="paredes" unique_id=306825266]
+visible = false
+occluder = SubResource("OccluderPolygon2D_g1jf0")
+
+[node name="SombraInferior" type="LightOccluder2D" parent="paredes" unique_id=1379138114]
+visible = false
+position = Vector2(1, -6)
+occluder = SubResource("OccluderPolygon2D_jvxyk")
+
+[node name="SombraIzquierda" type="LightOccluder2D" parent="paredes" unique_id=1294618365]
+visible = false
+occluder = SubResource("OccluderPolygon2D_xwtxl")
+
+[node name="SombraDerecha" type="LightOccluder2D" parent="paredes" unique_id=1948089170]
+visible = false
+occluder = SubResource("OccluderPolygon2D_qvx41")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="paredes" unique_id=566717180]
+build_mode = 1
+polygon = PackedVector2Array(-559, 352, -560, 330, -555, 316, -532, 322, -533, 284, -524, 257, -518, 257, -516, 275, -513, 241, -508, 216, -463, 216, -467, 240, -463, 276, -455, 258, -461, 221, -464, 280, -451, 256, -443, 259, -440, 316, -444, 335, -467, 336, -468, 355, -419, 268, -394, 355, -395, 297, -384, 270, -344, 274, -343, 341, -353, 357, -324, 358, -322, 331, -299, 316, -282, 323, -271, 328, -274, 354, -244, 358, -246, 349, -241, 341, -241, 335, -237, 329, -230, 324, -223, 328, -220, 331, -214, 325, -209, 320, -200, 316, -189, 321, -185, 327, -180, 333, -175, 323, -169, 324, -164, 333, -160, 339, -154, 347, -154, 354, -139, 357, -133, 340, -99, 339, -91, 353, 97, 354, 95, 340, 130, 340, 133, 363, 154, 358, 157, 351, 154, 345, 157, 337, 166, 328, 177, 334, 186, 326, 194, 320, 200, 315, 206, 319, 209, 324, 219, 332, 224, 329, 228, 326, 233, 338, 239, 351, 235, 341, 245, 356, 270, 354, 272, 327, 296, 315, 309, 328, 318, 330, 317, 351, 354, 352, 350, 345, 352, 283, 358, 274, 366, 270, 373, 269, 382, 274, 387, 283, 390, 297, 390, 320, 392, 339, 404, 342, 432, 344, 440, 325, 436, 260, 415, 251, 403, 256, 398, 277, 396, 286, 397, 300, 428, 255, 432, 223, 470, 217, 432, 220, 471, 225, 482, 247, 480, 285, 490, 291, 492, 304, 496, 322, 502, 345, 502, 351, 521, 356, 509, 349, 531, 191, 542, 195, 522, 356, 527, 310, 541, 342, 555, 340, 539, 228, 546, 358, 602, 360, 573, -6, 562, -10, 556, -4, 553, 6, 547, 7, 546, 20, 556, 24, 564, 24, 581, 15, 603, 17, 631, 36, 644, 46, 559, 32, 558, 209, 567, 231, 611, -297, 604, -546, 554, -535, 522, -540, 525, -573, 502, -584, 478, -615, 449, -616, 427, -594, 412, -613, 422, -642, 394, -644, 365, -663, 349, -670, 275, -801, -344, -803, -365, -632, -417, -639, -434, -589, -464, -579, -496, -596, -478, -546, -503, -540, -522, -518, -544, -523, -567, -536, -567, -536, -600, -535, -603, 361)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="paredes" unique_id=242295474]
+polygon = PackedVector2Array(-522, -253, -506, -248, -505, -236, -510, -231, -502, -183, -502, -183, -502, -180, -509, -180, -511, -197, -529, -178, -526, -153, -530, -149, -535, -149, -537, -165, -551, -168, -555, -155, -562, -157, -555, -195, -554, -209, -558, -210, -557, -220, -538, -239, -538, -248, -534, -251, -528, -247)
+
+[node name="RobotFarol" parent="." unique_id=1396676928 node_paths=PackedStringArray("jugador") instance=ExtResource("3_oxoas")]
+z_index = 5
+position = Vector2(161, 85)
+jugador = NodePath("../Jugador")
+
+[node name="AmbienteNocturno" type="CanvasModulate" parent="." unique_id=1560302514]
+color = Color(0.3137255, 0.34509805, 0.45882353, 1)
+
+[node name="Cantuna" parent="." unique_id=122291714 instance=ExtResource("4_t2m7p")]
+position = Vector2(-186, -4.0000076)
+motion_mode = 1
+
+[node name="SistemaDialogo" parent="." unique_id=424311935 instance=ExtResource("5_4ssrg")]
+
+[node name="SistemaMisiones" parent="." unique_id=1495335589 instance=ExtResource("6_nt12g")]
+
+[node name="Iglesia" type="Node2D" parent="." unique_id=1025855027]
+light_mask = 0
+position = Vector2(17, -148)
+
+[node name="Fachada" type="Sprite2D" parent="Iglesia" unique_id=38055415]
+texture_filter = 1
+position = Vector2(-23, -502)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_u1nmg")
+
+[node name="Escalinatas" type="Sprite2D" parent="Iglesia" unique_id=979647072]
+
+[node name="Andamios" type="Node2D" parent="Iglesia" unique_id=457215686]
+
+[node name="ColisionIglesia" type="StaticBody2D" parent="Iglesia" unique_id=1251949821]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Iglesia/ColisionIglesia" unique_id=1910870025]
+position = Vector2(-27.25, -490.75)
+shape = SubResource("RectangleShape2D_8jb7b")
+
+[node name="SistemaInventario" parent="." unique_id=113146054 instance=ExtResource("13_pm41j")]
+
+[node name="SistemaNotificaciones" parent="." unique_id=1607206963 instance=ExtResource("15_tlxe0")]
+
+[node name="Diablo" type="Node2D" parent="." unique_id=32506185]
+position = Vector2(0, -169)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Diablo" unique_id=1393584440]
+z_index = 5
+sprite_frames = SubResource("SpriteFrames_g1jf0")
+animation = &"normal"
+
+[node name="Ataques" type="Node2D" parent="." unique_id=1889351174]
+position = Vector2(0, -63)
+
+[node name="GeneradorAtaques" type="Timer" parent="." unique_id=1830843034 node_paths=PackedStringArray("jugador", "contenedor_ataques")]
+wait_time = 2.5
+script = ExtResource("12_ei1dg")
+escena_pilar = ExtResource("14_rcuum")
+jugador = NodePath("../Jugador")
+contenedor_ataques = NodePath("../Ataques")
+
+[node name="InterfazBatalla" type="CanvasLayer" parent="." unique_id=1387285876]
+
+[node name="PanelBatalla" type="Panel" parent="InterfazBatalla" unique_id=535046950]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_a4trl")
+
+[node name="BotonAtacar" type="Button" parent="InterfazBatalla/PanelBatalla" unique_id=793521617]
+layout_mode = 0
+offset_left = 626.0
+offset_top = 575.0
+offset_right = 826.0
+offset_bottom = 600.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_rcuum")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jiw6u")
+theme_override_styles/hover = SubResource("StyleBoxFlat_t2m7p")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_4ssrg")
+
+[node name="BotonCincel" type="Button" parent="InterfazBatalla/PanelBatalla" unique_id=35018189]
+layout_mode = 0
+offset_left = 326.0
+offset_top = 575.0
+offset_right = 606.0
+offset_bottom = 620.0
+
+[node name="TextoDiablo" type="Label" parent="InterfazBatalla/PanelBatalla" unique_id=1094816482]
+layout_mode = 0
+offset_left = 822.0
+offset_top = 20.0
+offset_right = 1122.0
+offset_bottom = 45.0
+
+[node name="TextoJugador" type="Label" parent="InterfazBatalla/PanelBatalla" unique_id=1951976400]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 20.0
+offset_right = 330.0
+offset_bottom = 45.0
+
+[node name="VidaDiablo" type="ProgressBar" parent="InterfazBatalla/PanelBatalla" unique_id=552484052]
+layout_mode = 0
+offset_left = 822.0
+offset_top = 50.0
+offset_right = 1122.0
+offset_bottom = 77.0
+
+[node name="VidaJugador" type="ProgressBar" parent="InterfazBatalla/PanelBatalla" unique_id=1527028730]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 330.0
+offset_bottom = 77.0
+
+[node name="PosicionDiablo" type="Marker2D" parent="." unique_id=1907985025]

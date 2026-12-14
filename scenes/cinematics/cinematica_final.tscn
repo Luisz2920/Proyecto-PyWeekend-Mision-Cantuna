@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bfmsm07sdoyh7"]
+
+[ext_resource type="Script" uid="uid://t1qsblstlt38" path="res://scripts/cinematics/cinematica_final.gd" id="1_7qbdc"]
+[ext_resource type="Texture2D" uid="uid://cg40kgj7shb67" path="res://assets/comic final/final_1.png" id="2_tmcf6"]
+[ext_resource type="Texture2D" uid="uid://clsflo7vq4jhp" path="res://assets/comic final/final_2.png" id="3_hdjhg"]
+[ext_resource type="Texture2D" uid="uid://c0l2i6yjteyn3" path="res://assets/comic final/final_3.png" id="4_6nies"]
+[ext_resource type="Texture2D" uid="uid://cm8lrngn4knmu" path="res://assets/comic final/final_4.png" id="5_ia3ym"]
+[ext_resource type="Texture2D" uid="uid://c8txvg67u8bic" path="res://assets/comic final/final_5.png" id="6_idjk3"]
+
+[node name="cinematica_final" type="Control" unique_id=165992507]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7qbdc")
+imagen_portal = ExtResource("2_tmcf6")
+imagen_habitacion = ExtResource("3_hdjhg")
+imagen_computadora = ExtResource("4_6nies")
+imagen_reloj = ExtResource("5_ia3ym")
+imagen_sorpresa = ExtResource("6_idjk3")
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=1181118961]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ImagenVineta" type="TextureRect" parent="." unique_id=1826962791]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NombrePersonaje" type="Label" parent="." unique_id=2014882458]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.8980392, 0.7647059, 0.48235294, 1)
+theme_override_font_sizes/font_size = 28
+text = "Estudiante"
+
+[node name="TextoDialogo" type="RichTextLabel" parent="." unique_id=724087742]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/normal_font_size = 24
+text = "¡Por fin estamos en casa!"
+fit_content = true
+
+[node name="AvisoContinuar" type="Label" parent="." unique_id=213767493]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.7490196, 0.7490196, 0.7490196, 1)
+theme_override_font_sizes/font_size = 18
+text = "Presiona E para continuar"
+
+[node name="DestelloPortal" type="ColorRect" parent="." unique_id=596746132]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
