@@ -1,124 +1,75 @@
-# Misión Cantuña: ¡No hice el deber!
+# Misión Cantuña: ¡No Hice el Deber!
 
-![Godot](https://img.shields.io/badge/Godot-4.x-478CBF?logo=godotengine&logoColor=white)
-![GDScript](https://img.shields.io/badge/Lenguaje-GDScript-blue)
-![Estado](https://img.shields.io/badge/Estado-En%20desarrollo-orange)
-![PyWeekend](https://img.shields.io/badge/PyWeekend-19.ª%20edición-red)
-
-## Sobre el juego
-
-Misión Cantuña: ¡No hice el deber! es un RPG 2D en pixel art hecho con Godot para la 19.ª edición del PyWeekend. Está inspirado en la leyenda ecuatoriana de Cantuña. Se juega explorando escenarios, hablando con personajes, cumpliendo misiones y resolviendo acertijos.
-
-## Historia
-
-Un estudiante universitario tiene que entregar un trabajo sobre leyendas del Ecuador y no le queda tiempo. Así que le pide a un robot asistente, creado por su padre, que simule la leyenda de Cantuña de la forma más realista posible.
-
-La simulación se sale de control. El estudiante y su robot acaban en el Quito colonial, en plena construcción de la iglesia de San Francisco, y no les queda más remedio que meterse en la historia.
-
-Para pasar desapercibido, el robot se disfraza de farol colonial y acompaña al protagonista durante toda la aventura.
+Videojuego 2D de aventura, exploración, acertijos y combate inspirado en la leyenda ecuatoriana de Cantuña. Desarrollado para la 19.ª edición del PyWeekend.
 
 ## Jugar en línea
 
-Puedes jugarlo directamente en el navegador, alojado en GitHub Pages:
+**[Jugar Misión Cantuña](https://luisz2920.github.io/Proyecto-PyWeekend-Mision-Cantuna/)**
 
-[**Jugar Misión Cantuña**](https://luisz2920.github.io/Proyecto-PyWeekend-Mision-Cantuna/)
+## Historia
 
-Funciona mejor desde una computadora y con un navegador actualizado.
+Un estudiante universitario debe realizar una tarea sobre las leyendas del Ecuador. Al utilizar un robot asistente creado por su padre, activa una simulación que lo transporta al Quito colonial, donde conoce a Cantuña y descubre el pacto que realizó con el Diablo.
 
-## Características
+Para ayudarlo y regresar al presente, deberá explorar la Plaza de San Francisco, superar cuatro desafíos, recuperar los fragmentos de un cincel y enfrentarse al Diablo antes de que sea demasiado tarde.
 
-### Ya funciona
+## Mecánicas del videojuego
 
-- Movimiento en cuatro direcciones, caminando o corriendo.
-- Cinemática introductoria con viñetas.
-- Exploración de escenarios coloniales y transiciones entre ellos.
-- NPC con diálogos.
-- Sistema de misiones e inventario.
-- Recolección de fragmentos de un cincel.
-- Un compañero robótico que te sigue y ilumina el camino.
-- Anomalías temporales.
-
-### Seguimos trabajando en
-
-- Nuevos escenarios y callejones.
-- Acertijos y desafíos.
-- Sistema de combate.
-- Más historia, misiones e interacciones.
-- Mejoras visuales y sonoras.
+- Exploración de escenarios inspirados en el Quito colonial.
+- Interacción con personajes y diálogos narrativos.
+- Cuatro callejones con diferentes desafíos.
+- Resolución de acertijos y recolección de objetos.
+- Inventario y seguimiento de misiones.
+- Combate contra enemigos y batalla final.
+- Cinemáticas ilustradas con estética pixel art.
 
 ## Controles
 
 | Tecla | Acción |
 | --- | --- |
-| W / Flecha arriba | Mover hacia arriba |
-| S / Flecha abajo | Mover hacia abajo |
-| A / Flecha izquierda | Mover hacia la izquierda |
-| D / Flecha derecha | Mover hacia la derecha |
+| W, A, S, D o flechas | Movimiento |
 | Shift | Correr |
-| I | Abrir mochila |
-| E | interactuar con personajes o cosas |
-| F | encender faro de luz (tambien se puede desde la mochila) |
+| E | Interactuar |
+| I | Abrir inventario |
+| Clic izquierdo | Disparar durante el combate del cuarto callejón |
 
+## Tecnologías utilizadas
 
-
-Iremos agregando más controles a esta tabla a medida que el juego los necesite.
-
-## Tecnologías
-
-- Godot Engine 4.x y GDScript
+- Godot Engine 4.x
+- GDScript
+- Pixel art y recursos gráficos asistidos por inteligencia artificial
 - Git y GitHub
-- GitHub Pages
-- Arte en pixel art
-- WebAssembly y HTML5 para la versión web
+- GitHub Pages para la publicación web
 
-## Estructura del proyecto
+## Ejecutar localmente
 
-| Archivo o carpeta | Contenido |
+1. Clonar el repositorio:
+
+   ```bash
+   git clone https://github.com/Luisz2920/Proyecto-PyWeekend-Mision-Cantuna.git
+   ```
+
+2. Abrir Godot Engine 4.x e importar el archivo `project.godot`.
+3. Ejecutar el proyecto con F5.
+
+## Equipo de desarrollo
+
+| Integrante | Participación |
 | --- | --- |
-| assets/ | Recursos gráficos |
-| scenes/ | Escenarios, personajes e interfaces |
-| scripts/ | Código y lógica del juego |
-| docs/ | Versión web exportada |
-| project.godot | Archivo principal del proyecto |
-| export_presets.cfg | Configuración de exportación |
-| README.md | Este documento |
+| Luis Gerardo Zambrano Simbaña | Capitán del equipo |
+| Juan Carlos Alava Vasquez | Integrante |
+| Miguel David Ávila Arteaga | Integrante |
+| John Luis Macias Garcia | Integrante |
 
-## Ejecutarlo en tu computadora
-
-1. Descarga o clona este repositorio.
-2. Abre Godot Engine 4.x.
-3. Elige **Importar**.
-4. Selecciona el archivo `project.godot`.
-5. Abre el proyecto y presiona F5 para jugar.
-
-## Equipo
-
-| Usuario de GitHub | Rol |
-| --- | --- |
-| [Luisz2920](https://github.com/Luisz2920) | Capitán del equipo |
-| [Cerfy](https://github.com/Cerfy) | Integrante |
-| [ElDaviD44](https://github.com/ElDaviD44) | Integrante |
-| [Juan-csa](https://github.com/Juan-csa) | Integrante |
+**Profesor:** MSc. Víctor Hugo Cruz Ruiz.
 
 ## Uso de inteligencia artificial
 
-Usamos ChatGPT como apoyo para:
+Durante el desarrollo se utilizaron herramientas de inteligencia artificial como apoyo para la creación de recursos visuales, la programación y la revisión de errores. El equipo se encargó de integrar los recursos, diseñar las mecánicas y construir el videojuego en Godot.
 
-- Generar recursos gráficos y sprites.
-- Diseñar personajes, escenarios y texturas.
-- Programar en GDScript y corregir errores.
-- Redactar la documentación.
+## Propósito del proyecto
 
-La IA fue una herramienta más. Las decisiones de diseño, la integración de los recursos y las pruebas del juego las hicimos nosotros.
-
-## Créditos
-
-El juego se inspira en la leyenda de Cantuña y en el Quito colonial. Los créditos y licencias de los recursos externos los iremos añadiendo aquí.
-
-## Agradecimientos
-
-Gracias a los organizadores del PyWeekend por impulsar el trabajo en equipo, la creatividad y los videojuegos inspirados en la cultura ecuatoriana.
+Promover el interés por las leyendas y la cultura ecuatoriana mediante una experiencia interactiva que combina creatividad, tecnología y aprendizaje.
 
 ---
 
-Proyecto hecho para la 19.ª edición del PyWeekend, 2026.
+Desarrollado para PyWeekend — Ecuador, 2026.
